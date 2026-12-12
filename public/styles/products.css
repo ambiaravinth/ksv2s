@@ -240,6 +240,7 @@
     height: 14px;
     border: 1px solid rgba(30, 20, 12, .16);
     border-radius: 50%;
+    background: #bd936b;
 }
 
 .swatch-dark {

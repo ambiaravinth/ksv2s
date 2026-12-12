@@ -5,10 +5,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\LogController;
 use App\Http\Controllers\Admin\PermissionController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\ProfileController;
+use App\Models\Product;
 use App\Models\User;
 
 Route::get('/', function () {
@@ -49,7 +51,17 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 
 Route::get('/products', function () {
-    return view('products');
+    $products = Product::query()
+        ->where('is_active', true)
+        ->orderBy('sort_order')
+        ->orderBy('id')
+        ->get();
+
+    return view('products', [
+        'products' => $products,
+        'colors' => $products->pluck('color')->unique()->sort()->values(),
+        'maximumPrice' => (float) $products->max('price'),
+    ]);
 })->name('products');
 
 Route::middleware('auth')->group(function () {
@@ -62,7 +74,17 @@ Route::prefix('admin')
     ->middleware('auth')
     ->group(function () {
         Route::get('/', function () {
-            return view('admin.dashboard');
+            $products = Product::query()
+                ->where('is_active', true)
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->limit(5)
+                ->get();
+
+            return view('admin.dashboard', [
+                'products' => $products,
+                'productCount' => Product::query()->where('is_active', true)->count(),
+            ]);
         })->middleware('permission:'.User::PERMISSION_ADMIN_DASHBOARD)->name('dashboard');
 
         Route::get('/users', [AdminUserController::class, 'index'])
@@ -117,9 +139,18 @@ Route::prefix('admin')
             ->middleware('superadmin')
             ->name('logs');
 
-        Route::get('/products', function () {
-            return view('admin.products');
-        })->middleware('permission:products.manage')->name('products');
+        Route::get('/products', [AdminProductController::class, 'index'])
+            ->middleware('permission:products.manage')
+            ->name('products');
+        Route::post('/products', [AdminProductController::class, 'store'])
+            ->middleware('permission:products.manage')
+            ->name('products.store');
+        Route::put('/products/{product}', [AdminProductController::class, 'update'])
+            ->middleware('permission:products.manage')
+            ->name('products.update');
+        Route::delete('/products/{product}', [AdminProductController::class, 'destroy'])
+            ->middleware('permission:products.manage')
+            ->name('products.destroy');
 
         Route::get('/orders', function () {
             return view('admin.orders');

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#351d13">
-    <meta name="description" content="Explore TKINGS honeycomb flavor chips in five colorful 35 g packs.">
+    <meta name="description" content="Explore the product catalog from Kavin's V2 Samayal.">
     <title>Products | Kavin's V2 Samayal</title>
     <link rel="icon" href="{{ asset('styles/images/favicon_io/favicon.ico') }}">
     <link rel="stylesheet" href="{{ asset('styles/bootstrap/bootstrap-icons.css') }}">
@@ -13,16 +13,6 @@
     <link rel="stylesheet" href="{{ asset('styles/products.css') }}">
 </head>
 <body>
-    @php
-        $productPacks = [
-            ['image' => 'p1.png', 'variant' => 'Dark', 'color' => 'dark'],
-            ['image' => 'p2.png', 'variant' => 'Red', 'color' => 'red'],
-            ['image' => 'p3.png', 'variant' => 'Blue', 'color' => 'blue'],
-            ['image' => 'p4.png', 'variant' => 'Green', 'color' => 'green'],
-            ['image' => 'p5.png', 'variant' => 'Golden', 'color' => 'golden'],
-        ];
-    @endphp
-
     <div class="announcement">
         <span><i class="bi bi-stars" aria-hidden="true"></i> A taste of tradition, made with love</span>
     </div>
@@ -64,17 +54,17 @@
             <div class="products-hero-inner">
                 <p class="eyebrow"><span></span> A little something special</p>
                 <h1 id="products-title">Find your<br><em>favorite pack.</em></h1>
-                <p>Crunchy honeycomb chips, made with natural honey and spice. Pick the pack color you love.</p>
-                <a class="products-hero-link" href="#catalog">Explore all packs <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                <p>Discover our products and find something delicious to enjoy.</p>
+                <a class="products-hero-link" href="#catalog">Explore our products <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
             </div>
         </section>
 
         <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
             <div class="catalog-heading">
                 <div>
-                    <p class="eyebrow eyebrow-dark">TKINGS · 35 g</p>
-                    <h2 id="catalog-title">Honeycomb <em>flavor chips</em></h2>
-                    <p>One delicious crunch, in five colorful packs.</p>
+                    <p class="eyebrow eyebrow-dark">Kavin's V2 Samayal</p>
+                    <h2 id="catalog-title">Our <em>products</em></h2>
+                    <p>Browse the current product catalog.</p>
                 </div>
                 <span class="catalog-assurance"><i class="bi bi-heart-fill" aria-hidden="true"></i> Made with love</span>
             </div>
@@ -82,7 +72,7 @@
             <div class="catalog-layout">
                 <aside class="catalog-filters" aria-label="Filter products">
                     <div class="filter-heading">
-                        <h3><i class="bi bi-sliders" aria-hidden="true"></i> Filter packs</h3>
+                        <h3><i class="bi bi-sliders" aria-hidden="true"></i> Filter products</h3>
                         <button class="filter-reset" id="filter-reset" type="button">Reset</button>
                     </div>
 
@@ -90,36 +80,36 @@
                         <label class="filter-label" for="product-search">Search</label>
                         <div class="catalog-search">
                             <i class="bi bi-search" aria-hidden="true"></i>
-                            <input id="product-search" type="search" placeholder="Search packs" autocomplete="off">
+                            <input id="product-search" type="search" placeholder="Search products" autocomplete="off">
                         </div>
                     </div>
 
                     <fieldset class="filter-group filter-colors">
-                        <legend class="filter-label">Pack color</legend>
-                        @foreach ($productPacks as $pack)
+                        <legend class="filter-label">Color</legend>
+                        @foreach ($colors as $color)
                             <label class="color-option">
-                                <input type="checkbox" name="pack-color" value="{{ $pack['color'] }}">
-                                <span class="color-swatch swatch-{{ $pack['color'] }}" aria-hidden="true"></span>
-                                <span>{{ $pack['variant'] }}</span>
+                                <input type="checkbox" name="product-color" value="{{ \Illuminate\Support\Str::slug($color) }}">
+                                <span class="color-swatch swatch-{{ \Illuminate\Support\Str::slug($color) }}" aria-hidden="true"></span>
+                                <span>{{ $color }}</span>
                             </label>
                         @endforeach
                     </fieldset>
 
                     <div class="filter-group">
                         <label class="filter-label" for="price-limit">Maximum price</label>
-                        <input class="price-range" id="price-limit" type="range" min="0" max="5" step="1" value="5">
+                        <input class="price-range" id="price-limit" type="range" min="0" max="{{ number_format($maximumPrice, 2, '.', '') }}" step="0.01" value="{{ number_format($maximumPrice, 2, '.', '') }}" @disabled($products->isEmpty())>
                         <div class="price-range-labels">
                             <span>₹0</span>
-                            <output id="price-limit-value" for="price-limit">Up to ₹5</output>
+                            <output id="price-limit-value" for="price-limit">Up to ₹{{ number_format($maximumPrice, 2) }}</output>
                         </div>
                     </div>
 
-                    <p class="filter-note"><i class="bi bi-truck" aria-hidden="true"></i> 35 g pack · MRP includes all taxes</p>
+                    <p class="filter-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Product details and prices are provided by the store.</p>
                 </aside>
 
                 <div class="catalog-results">
                     <div class="catalog-toolbar">
-                        <p id="catalog-count" aria-live="polite">Showing 5 packs</p>
+                        <p id="catalog-count" aria-live="polite">Showing {{ $products->count() }} {{ $products->count() === 1 ? 'product' : 'products' }}</p>
                         <label class="sort-control" for="catalog-sort">
                             <span>Sort by</span>
                             <select id="catalog-sort">
@@ -133,39 +123,39 @@
                     </div>
 
                     <div class="catalog-grid" id="catalog-grid">
-                        @foreach ($productPacks as $index => $pack)
+                        @foreach ($products as $product)
                             <article
                                 class="catalog-card"
-                                data-order="{{ $index }}"
-                                data-color="{{ $pack['color'] }}"
-                                data-color-label="{{ $pack['variant'] }}"
-                                data-price="5"
-                                data-name="TKINGS Honeycomb Flavor Chips {{ $pack['variant'] }} pack">
+                                data-order="{{ $product->sort_order }}"
+                                data-color="{{ \Illuminate\Support\Str::slug($product->color) }}"
+                                data-color-label="{{ $product->color }}"
+                                data-price="{{ $product->price }}"
+                                data-name="{{ $product->brand }} {{ $product->name }} {{ $product->color }} {{ $product->pack_size }} {{ $product->description }}">
                                 <div class="catalog-card-image">
-                                    <span class="pack-color-label">{{ $pack['variant'] }} pack</span>
+                                    <span class="pack-color-label">{{ $product->color }}</span>
                                     <img
-                                        src="{{ asset('styles/images/product/' . $pack['image']) }}"
-                                        alt="TKINGS honeycomb flavor chips in a {{ strtolower($pack['variant']) }} 35 gram pack"
+                                        src="{{ $product->imageUrl() }}"
+                                        alt="{{ $product->brand }} {{ $product->name }} in {{ $product->color }} color, {{ $product->pack_size }} pack"
                                         loading="lazy">
                                 </div>
                                 <div class="catalog-card-body">
-                                    <p class="catalog-brand">TKINGS <span>·</span> 35 g</p>
-                                    <h3>Honeycomb Flavor Chips</h3>
-                                    <p class="catalog-description">Crunchy chips with natural honey and spice.</p>
+                                    <p class="catalog-brand">{{ $product->brand }} <span>·</span> {{ $product->pack_size }}</p>
+                                    <h3>{{ $product->name }}</h3>
+                                    <p class="catalog-description">{{ $product->description }}</p>
                                     <div class="catalog-tags">
-                                        <span><i class="bi bi-flower1" aria-hidden="true"></i> 100% natural</span>
-                                        <span><i class="bi bi-check-circle" aria-hidden="true"></i> Vegetarian</span>
+                                        <span><i class="bi bi-palette" aria-hidden="true"></i> {{ $product->color }}</span>
+                                        <span><i class="bi bi-box-seam" aria-hidden="true"></i> {{ $product->pack_size }}</span>
                                     </div>
                                     <div class="catalog-price">
-                                        <strong>₹5.00</strong>
-                                        <span>MRP incl. of all taxes</span>
+                                        <strong>₹{{ number_format((float) $product->price, 2) }}</strong>
+                                        <span>Price per pack</span>
                                     </div>
                                 </div>
                             </article>
                         @endforeach
                     </div>
 
-                    <p class="catalog-empty" id="catalog-empty" hidden>No packs match these filters. Try changing your search or filters.</p>
+                    <p class="catalog-empty" id="catalog-empty" @if ($products->isNotEmpty()) hidden @endif>No products match these filters. Try changing your search or filters.</p>
                 </div>
             </div>
         </section>
@@ -205,7 +195,7 @@
         const catalogGrid = document.getElementById('catalog-grid');
         const productCards = Array.from(catalogGrid.querySelectorAll('.catalog-card'));
         const searchInput = document.getElementById('product-search');
-        const colorFilters = document.querySelectorAll('input[name="pack-color"]');
+        const colorFilters = document.querySelectorAll('input[name="product-color"]');
         const priceLimit = document.getElementById('price-limit');
         const priceLimitValue = document.getElementById('price-limit-value');
         const sortSelect = document.getElementById('catalog-sort');
@@ -244,9 +234,9 @@
                 catalogGrid.appendChild(card);
             });
 
-            catalogCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'pack' : 'packs'}`;
+            catalogCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'product' : 'products'}`;
             catalogEmpty.hidden = visibleCount > 0;
-            priceLimitValue.textContent = `Up to ₹${maximumPrice}`;
+            priceLimitValue.textContent = `Up to ₹${new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(maximumPrice)}`;
         }
 
         searchInput.addEventListener('input', updateCatalog);
@@ -263,6 +253,8 @@
             sortSelect.value = 'featured';
             updateCatalog();
         });
+
+        updateCatalog();
     </script>
     <script src="{{ asset('styles/auth-dialog.js') }}"></script>
 </body>

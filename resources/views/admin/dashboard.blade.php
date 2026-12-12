@@ -47,23 +47,19 @@
     <div class="admin-dashboard-grid">
         <section class="admin-panel catalog-overview">
             <div class="admin-panel-heading">
-                <div><h2>Product catalog</h2><p>Five colorful packs, one honeycomb favorite.</p></div>
+                <div><h2>Product catalog</h2><p>{{ $productCount }} active {{ $productCount === 1 ? 'product' : 'products' }} in the public catalog.</p></div>
                 <a class="admin-text-link" href="{{ route('admin.products') }}">Manage products <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div class="dashboard-product-list">
-                @foreach ([
-                    ['image' => 'p1.png', 'name' => 'Dark pack', 'color' => 'dark'],
-                    ['image' => 'p2.png', 'name' => 'Red pack', 'color' => 'red'],
-                    ['image' => 'p3.png', 'name' => 'Blue pack', 'color' => 'blue'],
-                    ['image' => 'p4.png', 'name' => 'Green pack', 'color' => 'green'],
-                    ['image' => 'p5.png', 'name' => 'Golden pack', 'color' => 'golden'],
-                ] as $pack)
+                @forelse ($products as $product)
                     <div class="dashboard-product-item">
-                        <span class="dashboard-product-image"><img src="{{ asset('styles/images/product/' . $pack['image']) }}" alt=""></span>
-                        <span class="dashboard-product-name"><strong>{{ $pack['name'] }}</strong><small>Honeycomb flavor chips · 35 g</small></span>
-                        <strong class="dashboard-product-price">₹5.00</strong>
+                        <span class="dashboard-product-image"><img src="{{ $product->imageUrl() }}" alt=""></span>
+                        <span class="dashboard-product-name"><strong>{{ $product->name }} · {{ $product->color }}</strong><small>{{ $product->brand }} · {{ $product->pack_size }}</small></span>
+                        <strong class="dashboard-product-price">₹{{ number_format((float) $product->price, 2) }}</strong>
                     </div>
-                @endforeach
+                @empty
+                    <p class="admin-dashboard-empty">No active products. Add a product to publish it in the catalog.</p>
+                @endforelse
             </div>
         </section>
 

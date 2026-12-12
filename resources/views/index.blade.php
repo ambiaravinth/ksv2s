@@ -13,16 +13,6 @@
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
 </head>
 <body>
-    @php
-        $productPacks = [
-            ['image' => 'p1.png', 'label' => 'Dark pack'],
-            ['image' => 'p2.png', 'label' => 'Red pack'],
-            ['image' => 'p3.png', 'label' => 'Blue pack'],
-            ['image' => 'p4.png', 'label' => 'Green pack'],
-            ['image' => 'p5.png', 'label' => 'Golden pack'],
-        ];
-    @endphp
-
     <div class="announcement">
         <span><i class="bi bi-stars" aria-hidden="true"></i> A taste of tradition, made with love</span>
     </div>
@@ -97,46 +87,17 @@
 
         <section class="featured-section section-wrap" id="featured" aria-labelledby="featured-title">
             <div class="section-heading">
-                <p class="eyebrow eyebrow-dark">A little something special</p>
-                <h2 id="featured-title">Featured <em>pick</em></h2>
-                <p>Take a closer look at one of our snack-time favourites.</p>
+                <p class="eyebrow eyebrow-dark">Discover our catalog</p>
+                <h2 id="featured-title">Find your next <em>favorite</em></h2>
+                <p>Explore the products available from Kavin's V2 Samayal.</p>
             </div>
 
-            <article class="featured-card">
-                <div class="product-gallery">
-                    <div class="product-image-frame">
-                        <span class="product-badge"><i class="bi bi-stars" aria-hidden="true"></i> Featured pick</span>
-                        <img class="main-product-image" src="{{ asset('styles/images/product/p1.png') }}" alt="TKINGS honeycomb flavor chips in a dark pack">
-                    </div>
-                    <div class="product-thumbnails" aria-label="Product pack images">
-                        @foreach ($productPacks as $index => $pack)
-                            <button
-                                class="product-thumb{{ $index === 0 ? ' selected' : '' }}"
-                                type="button"
-                                data-image="{{ asset('styles/images/product/' . $pack['image']) }}"
-                                data-alt="TKINGS honeycomb flavor chips in a {{ strtolower($pack['label']) }}"
-                                aria-label="View {{ $pack['label'] }}"
-                                aria-pressed="{{ $index === 0 ? 'true' : 'false' }}">
-                                <img src="{{ asset('styles/images/product/' . $pack['image']) }}" alt="">
-                            </button>
-                        @endforeach
-                    </div>
-                </div>
-
-                <div class="product-details">
-                    <p class="eyebrow eyebrow-dark">TKINGS · 35 g</p>
-                    <h3>Honeycomb<br>Flavor Chips</h3>
-                    <p class="product-description">Crunchy honeycomb chips with natural honey and spice — a little treat for your day.</p>
-                    <div class="product-tags">
-                        <span><i class="bi bi-flower1" aria-hidden="true"></i> Natural honey &amp; spice</span>
-                        <span><i class="bi bi-box-seam" aria-hidden="true"></i> 35 g pack</span>
-                    </div>
-                    <div class="product-price-row">
-                        <div><small>Pack price</small><strong>₹5.00</strong></div>
-                        <a class="button button-outline" href="#story">Discover our story <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-                    </div>
-                </div>
-            </article>
+            <div class="home-catalog-prompt">
+                <span class="home-catalog-icon" aria-hidden="true"><i class="bi bi-basket2"></i></span>
+                <h3>Good things are waiting</h3>
+                <p>Visit our Products page to browse the current catalog and find the right pick for you.</p>
+                <a class="button button-primary" href="{{ route('products') }}">Browse products <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
         </section>
 
         <section class="story-section" id="story" aria-labelledby="story-title">
@@ -171,21 +132,6 @@
     </footer>
 
     <script>
-        const mainProductImage = document.querySelector('.main-product-image');
-
-        document.querySelectorAll('.product-thumb').forEach((thumb) => {
-            thumb.addEventListener('click', () => {
-                mainProductImage.src = thumb.dataset.image;
-                mainProductImage.alt = thumb.dataset.alt;
-
-                document.querySelectorAll('.product-thumb').forEach((item) => {
-                    const selected = item === thumb;
-                    item.classList.toggle('selected', selected);
-                    item.setAttribute('aria-pressed', String(selected));
-                });
-            });
-        });
-
         document.querySelectorAll('.mobile-navigation a').forEach((link) => {
             link.addEventListener('click', () => {
                 link.closest('details').open = false;
