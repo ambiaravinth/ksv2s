@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\EmailVerificationController;
+use App\Http\Controllers\ProfileController;
 use App\Models\User;
 
 Route::get('/', function () {
@@ -50,6 +51,11 @@ Route::post('/logout', [AuthController::class, 'logout'])
 Route::get('/products', function () {
     return view('products');
 })->name('products');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+});
 
 Route::prefix('admin')
     ->name('admin.')

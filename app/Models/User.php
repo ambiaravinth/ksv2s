@@ -64,6 +64,14 @@ class User extends Authenticatable implements MustVerifyEmailContract
         'password',
         'role',
         'is_active',
+        'gender',
+        'mobile',
+        'alternate_mobile',
+        'address',
+        'landmark',
+        'pincode',
+        'latitude',
+        'longitude',
     ];
 
     protected $attributes = [

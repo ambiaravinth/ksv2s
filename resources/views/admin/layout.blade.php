@@ -72,6 +72,10 @@
                     <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                     <span>View public website</span>
                 </a>
+                <a class="admin-view-site" href="{{ route('profile.edit') }}">
+                    <i class="bi bi-person-vcard" aria-hidden="true"></i>
+                    <span>My profile</span>
+                </a>
                 <div class="admin-profile">
                     <span class="admin-avatar"><i class="bi bi-person" aria-hidden="true"></i></span>
                     <span><strong>{{ auth()->user()->name }}</strong><small>{{ auth()->user()->roleLabel() }}</small></span>

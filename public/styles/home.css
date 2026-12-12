@@ -167,6 +167,18 @@ a {
     margin: 0;
 }
 
+.header-auth-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.header-auth-actions .header-auth-form {
+    margin: 0;
+}
+
 .sign-in-link:hover {
     border-color: var(--spice);
     color: white;
@@ -856,8 +868,20 @@ summary:focus-visible {
         margin-left: auto;
     }
 
+    .header-auth-actions {
+        gap: 5px;
+    }
+
+    .header-auth-actions .sign-in-link {
+        margin-left: 0;
+    }
+
     .header-auth-form {
         margin-left: auto;
+    }
+
+    .header-auth-actions .header-auth-form {
+        margin-left: 0;
     }
 
     .header-auth-form .sign-in-link {
