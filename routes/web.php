@@ -14,7 +14,16 @@ use App\Models\Product;
 use App\Models\User;
 
 Route::get('/', function () {
-    return view('index');
+    $latestProducts = Product::query()
+        ->where('is_active', true)
+        ->orderByDesc('updated_at')
+        ->orderByDesc('id')
+        ->limit(3)
+        ->get();
+
+    return view('index', [
+        'latestProducts' => $latestProducts,
+    ]);
 })->name('home');
 
 

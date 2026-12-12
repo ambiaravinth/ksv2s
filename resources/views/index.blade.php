@@ -87,16 +87,35 @@
 
         <section class="featured-section section-wrap" id="featured" aria-labelledby="featured-title">
             <div class="section-heading">
-                <p class="eyebrow eyebrow-dark">Discover our catalog</p>
-                <h2 id="featured-title">Find your next <em>favorite</em></h2>
-                <p>Explore the products available from Kavin's V2 Samayal.</p>
+                <p class="eyebrow eyebrow-dark">Recently updated</p>
+                <h2 id="featured-title">The latest from <em>our catalog</em></h2>
+                <p>Take a look at the three products most recently updated in our catalog.</p>
             </div>
 
-            <div class="home-catalog-prompt">
-                <span class="home-catalog-icon" aria-hidden="true"><i class="bi bi-basket2"></i></span>
-                <h3>Good things are waiting</h3>
-                <p>Visit our Products page to browse the current catalog and find the right pick for you.</p>
-                <a class="button button-primary" href="{{ route('products') }}">Browse products <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <div class="home-latest-grid">
+                @forelse ($latestProducts as $product)
+                    <article class="home-latest-card">
+                        <div class="home-latest-image">
+                            <span>Recently updated</span>
+                            <img
+                                src="{{ $product->imageUrl() }}"
+                                alt="{{ $product->brand }} {{ $product->name }}, {{ $product->color }} {{ $product->pack_size }} pack"
+                                loading="lazy">
+                        </div>
+                        <div class="home-latest-details">
+                            <p class="home-latest-brand">{{ $product->brand }}</p>
+                            <h3>{{ $product->name }}</h3>
+                            <p class="home-latest-variant">{{ $product->color }} <span aria-hidden="true">·</span> {{ $product->pack_size }}</p>
+                            <strong class="home-latest-price">₹{{ number_format((float) $product->price, 2) }}</strong>
+                        </div>
+                    </article>
+                @empty
+                    <p class="home-latest-empty">There are no products in the catalog just yet.</p>
+                @endforelse
+            </div>
+
+            <div class="home-latest-action">
+                <a class="button button-primary" href="{{ route('products') }}">Browse all products <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
         </section>
 

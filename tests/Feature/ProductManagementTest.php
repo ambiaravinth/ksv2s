@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -101,7 +102,7 @@ class ProductManagementTest extends TestCase
         ]);
 
         $this->get(route('home'))
-            ->assertDontSee('Lavender Tea')
+            ->assertSee('Lavender Tea')
             ->assertDontSee('Hidden Sample');
 
         $this->get(route('products'))
@@ -112,6 +113,45 @@ class ProductManagementTest extends TestCase
             ->assertSee('max="18.75"', false)
             ->assertDontSee('Hidden Sample')
             ->assertDontSee('value="invisible"', false);
+    }
+
+    public function test_homepage_shows_the_three_most_recent_active_products(): void
+    {
+        Product::query()->delete();
+
+        $baseProduct = [
+            'brand' => 'Kitchen Co',
+            'color' => 'Classic',
+            'description' => 'A product for the homepage preview.',
+            'pack_size' => '100 g',
+            'price' => '12.50',
+        ];
+        $products = [
+            ['name' => 'Older Sesame Mix', 'is_active' => true, 'updated_at' => now()->subDays(3)],
+            ['name' => 'Third Newest Crackers', 'is_active' => true, 'updated_at' => now()->subDays(2)],
+            ['name' => 'Second Newest Bites', 'is_active' => true, 'updated_at' => now()->subDay()],
+            ['name' => 'Newest Mango Crisps', 'is_active' => true, 'updated_at' => now()],
+            ['name' => 'Hidden Latest Sample', 'is_active' => false, 'updated_at' => now()->addDay()],
+        ];
+
+        foreach ($products as $productData) {
+            $product = Product::create(array_merge($baseProduct, $productData));
+            DB::table('products')
+                ->where('id', $product->id)
+                ->update(['updated_at' => $productData['updated_at']]);
+        }
+
+        $response = $this->get(route('home'))
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Newest Mango Crisps',
+                'Second Newest Bites',
+                'Third Newest Crackers',
+            ])
+            ->assertDontSee('Older Sesame Mix')
+            ->assertDontSee('Hidden Latest Sample');
+
+        $this->assertSame(3, substr_count($response->getContent(), 'class="home-latest-card"'));
     }
 
     public function test_users_without_product_management_permission_cannot_manage_products(): void
