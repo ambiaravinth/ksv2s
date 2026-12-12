@@ -167,6 +167,7 @@
                 <span class="brand-name">Kavin's <strong>V2 Samayal</strong></span>
             </a>
             <p>Traditional flavours, homemade with love.</p>
+            @include('partials.social-links')
             <div class="footer-bottom">
                 <span>© {{ date('Y') }} Kavin's V2 Samayal</span>
                 <a href="#catalog">Back to products <i class="bi bi-arrow-up" aria-hidden="true"></i></a>

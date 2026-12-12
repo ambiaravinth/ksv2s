@@ -8,9 +8,11 @@ use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\WebsiteController;
 use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Product;
+use App\Models\SocialLink;
 use App\Models\User;
 
 Route::get('/', function () {
@@ -23,6 +25,12 @@ Route::get('/', function () {
 
     return view('index', [
         'latestProducts' => $latestProducts,
+        'socialPlatforms' => SocialLink::PLATFORMS,
+        'socialLinks' => SocialLink::query()
+            ->whereNotNull('url')
+            ->where('url', '!=', '')
+            ->get()
+            ->keyBy('platform'),
     ]);
 })->name('home');
 
@@ -70,6 +78,12 @@ Route::get('/products', function () {
         'products' => $products,
         'categories' => $products->pluck('color')->unique()->sort()->values(),
         'maximumPrice' => (float) $products->max('price'),
+        'socialPlatforms' => SocialLink::PLATFORMS,
+        'socialLinks' => SocialLink::query()
+            ->whereNotNull('url')
+            ->where('url', '!=', '')
+            ->get()
+            ->keyBy('platform'),
     ]);
 })->name('products');
 
@@ -169,7 +183,10 @@ Route::prefix('admin')
             return view('admin.stocks');
         })->middleware('permission:stocks.manage')->name('stocks');
 
-        Route::get('/website', function () {
-            return view('admin.website');
-        })->middleware('permission:website.manage')->name('website');
+        Route::get('/website', [WebsiteController::class, 'index'])
+            ->middleware('permission:website.manage')
+            ->name('website');
+        Route::put('/website/social-links', [WebsiteController::class, 'updateSocialLinks'])
+            ->middleware('permission:website.manage')
+            ->name('website.social-links');
     });

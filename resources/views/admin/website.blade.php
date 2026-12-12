@@ -12,7 +12,7 @@
         <div class="website-preview-copy">
             <span class="website-preview-kicker"><i class="bi bi-globe2" aria-hidden="true"></i> Public storefront</span>
             <h2>Your website is ready to welcome visitors.</h2>
-            <p>The homepage and product catalog are available. These settings are shown as a preview and are not editable yet.</p>
+            <p>The homepage and product catalog are available. Manage the social links shown in the public footer below.</p>
             <a class="admin-button admin-button-light" href="{{ route('home') }}">Open public website <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
         </div>
         <div class="website-preview-mark" aria-hidden="true"><img src="{{ asset('styles/images/logo-tr.png') }}" alt=""></div>
@@ -54,5 +54,48 @@
             </div>
             <button class="admin-inline-action" type="button" disabled><i class="bi bi-pencil" aria-hidden="true"></i> Editing not connected</button>
         </article>
+    </section>
+
+    <section class="admin-panel website-social-panel" aria-labelledby="website-social-heading">
+        <div class="admin-panel-heading">
+            <div>
+                <h2 id="website-social-heading">Social media links</h2>
+                <p>Add the profile and contact links to show in the public footer. Leave a field empty to hide its icon.</p>
+            </div>
+        </div>
+
+        @if (session('status'))
+            <div class="admin-data-notice admin-data-notice-success" role="status">{{ session('status') }}</div>
+        @endif
+
+        @if ($errors->has('links'))
+            <div class="admin-data-notice admin-data-notice-error" role="alert">{{ $errors->first('links') }}</div>
+        @endif
+
+        <form class="website-social-form" method="post" action="{{ route('admin.website.social-links') }}">
+            @csrf
+            @method('PUT')
+
+            <div class="website-social-grid">
+                @foreach ($socialPlatforms as $provider => $platform)
+                    @php($socialLink = $socialLinks->get($provider))
+                    <label class="admin-user-field">
+                        <span>{{ $platform['label'] }}</span>
+                        <input
+                            type="{{ $platform['input_type'] }}"
+                            name="links[{{ $provider }}]"
+                            value="{{ old('links.'.$provider, $socialLink?->url ?? '') }}"
+                            placeholder="{{ $platform['placeholder'] }}"
+                            maxlength="{{ $platform['input_type'] === 'email' ? 254 : 2048 }}"
+                            autocomplete="{{ $platform['input_type'] === 'email' ? 'email' : 'url' }}">
+                        @if ($errors->has('links.'.$provider))
+                            <small class="admin-field-error">{{ $errors->first('links.'.$provider) }}</small>
+                        @endif
+                    </label>
+                @endforeach
+            </div>
+
+            <button class="admin-button" type="submit"><i class="bi bi-check2" aria-hidden="true"></i> Save social links</button>
+        </form>
     </section>
 @endsection
