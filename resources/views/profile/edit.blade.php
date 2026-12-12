@@ -231,5 +231,6 @@
             locationStatus.textContent = 'Coordinates cleared. Save your profile to remove the saved location.';
         });
     </script>
+    @include('partials.app-loader')
 </body>
 </html>

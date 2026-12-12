@@ -257,5 +257,6 @@
         updateCatalog();
     </script>
     <script src="{{ asset('styles/auth-dialog.js') }}"></script>
+    @include('partials.app-loader')
 </body>
 </html>

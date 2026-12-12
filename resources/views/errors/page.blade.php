@@ -52,5 +52,6 @@
             </div>
         </section>
     </main>
+    @include('partials.app-loader')
 </body>
 </html>

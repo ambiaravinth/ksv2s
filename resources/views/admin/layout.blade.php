@@ -151,5 +151,6 @@
             }
         });
     </script>
+    @include('partials.app-loader')
 </body>
 </html>
