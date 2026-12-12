@@ -57,7 +57,7 @@
                     </div>
 
                     <label class="remember-option">
-                        <input type="checkbox" name="remember">
+                        <input type="checkbox" name="remember" value="1">
                         <span>Remember me</span>
                     </label>
 

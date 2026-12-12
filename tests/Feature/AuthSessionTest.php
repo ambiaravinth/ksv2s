@@ -29,6 +29,25 @@ class AuthSessionTest extends TestCase
         $this->get(route('admin.dashboard'))->assertForbidden();
     }
 
+    public function test_remember_me_sign_in_sets_the_users_remember_token(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'remember@example.com',
+            'password' => 'secret-password',
+            'role' => User::ROLE_NORMAL,
+        ]);
+
+        $this->get(route('home'))->assertSee('name="remember" value="1"', false);
+
+        $this->post(route('login.submit'), [
+            'email' => $user->email,
+            'password' => 'secret-password',
+            'remember' => '1',
+        ])->assertRedirect(route('home'));
+
+        $this->assertNotNull($user->fresh()->getRememberToken());
+    }
+
     public function test_public_header_shows_sign_in_only_to_guests(): void
     {
         $user = User::factory()->create(['role' => User::ROLE_NORMAL]);

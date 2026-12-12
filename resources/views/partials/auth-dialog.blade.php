@@ -52,7 +52,7 @@
                 </div>
 
                 <label class="auth-remember">
-                    <input type="checkbox" name="remember">
+                    <input type="checkbox" name="remember" value="1">
                     <span>Remember me</span>
                 </label>
 
