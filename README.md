@@ -13,3 +13,7 @@ Run `php artisan migrate` before creating accounts so the role column is availab
 php artisan config:clear
 php artisan db:seed --class=PromoteConfiguredSuperadminSeeder
 ```
+
+## Apache hosting
+
+The recommended setup is to point the domain's document root to the project's `public` directory and keep the Laravel application files outside the web root. If the project is installed directly in the domain's web root and the document root cannot be changed, the root front controller and `.htaccess` keep URLs clean, serve uploaded images from Laravel's public storage, and block direct requests to application files. The host must allow `.htaccess` overrides and have `mod_rewrite` enabled. Set `APP_DEBUG=false` in production.
