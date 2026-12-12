@@ -1,0 +1,230 @@
+.error-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 14% 82%, rgba(196, 146, 86, .12), transparent 34%),
+        var(--paper);
+}
+
+.error-main {
+    display: grid;
+    min-height: calc(100vh - 116px);
+    place-items: center;
+    padding: 56px 24px;
+}
+
+.error-card {
+    display: grid;
+    width: min(100%, 980px);
+    min-height: 440px;
+    grid-template-columns: minmax(250px, .82fr) minmax(0, 1.18fr);
+    overflow: hidden;
+    border: 1px solid rgba(67, 45, 31, .1);
+    border-radius: 28px;
+    background: var(--white);
+    box-shadow: 0 28px 80px rgba(67, 45, 31, .1);
+}
+
+.error-art {
+    position: relative;
+    display: grid;
+    min-height: 360px;
+    overflow: hidden;
+    align-content: center;
+    justify-items: center;
+    background:
+        radial-gradient(circle at 50% 43%, rgba(231, 189, 119, .2), transparent 38%),
+        linear-gradient(145deg, #432619, #28170f);
+    color: #f7e9d4;
+}
+
+.error-code {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: rgba(255, 254, 250, .055);
+    font-family: var(--serif);
+    font-size: clamp(8rem, 17vw, 13rem);
+    font-weight: 700;
+    line-height: 1;
+    transform: translate(-50%, -60%);
+}
+
+.error-icon {
+    z-index: 1;
+    display: grid;
+    width: 106px;
+    height: 106px;
+    place-items: center;
+    border: 1px solid rgba(232, 193, 128, .48);
+    border-radius: 50%;
+    background: rgba(255, 254, 250, .08);
+    color: #e8c180;
+    font-size: 2.8rem;
+    box-shadow: 0 0 0 14px rgba(255, 254, 250, .035);
+}
+
+.error-orbit {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(232, 193, 128, .13);
+    border-radius: 50%;
+}
+
+.error-orbit-one {
+    transform: scaleX(1.3) rotate(-32deg);
+}
+
+.error-orbit-two {
+    transform: scaleX(1.3) rotate(32deg);
+}
+
+.error-art-caption {
+    z-index: 1;
+    margin-top: 40px;
+    color: rgba(247, 233, 212, .76);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.error-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(36px, 6vw, 76px);
+}
+
+.error-eyebrow {
+    margin: 0 0 14px;
+    color: var(--spice);
+    font-size: .72rem;
+    font-weight: 750;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.error-content h1 {
+    max-width: 470px;
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 600;
+    letter-spacing: -.045em;
+    line-height: 1.16;
+}
+
+.error-message {
+    max-width: 440px;
+    margin: 20px 0 0;
+    color: #70645a;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+    margin-top: 32px;
+}
+
+.error-primary {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 20px;
+    border: 1px solid var(--spice);
+    border-radius: 999px;
+    background: var(--spice);
+    color: white;
+    font-size: .86rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.error-primary:hover {
+    transform: translateY(-2px);
+    background: var(--spice-dark);
+}
+
+.error-secondary {
+    color: var(--spice-dark);
+    font-size: .86rem;
+    font-weight: 650;
+    text-decoration-color: rgba(113, 52, 31, .35);
+    text-underline-offset: 4px;
+}
+
+.error-help {
+    margin: 28px 0 0;
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.6;
+}
+
+.error-page a:focus-visible {
+    outline: 3px solid #cf9145;
+    outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+    .error-main {
+        min-height: auto;
+        padding: 32px 18px 48px;
+    }
+
+    .error-card {
+        grid-template-columns: 1fr;
+        border-radius: 22px;
+    }
+
+    .error-art {
+        min-height: 210px;
+    }
+
+    .error-code {
+        font-size: 8rem;
+    }
+
+    .error-icon {
+        width: 76px;
+        height: 76px;
+        font-size: 2.1rem;
+    }
+
+    .error-orbit {
+        width: 190px;
+        height: 190px;
+    }
+
+    .error-art-caption {
+        margin-top: 28px;
+        font-size: .58rem;
+    }
+
+    .error-content {
+        padding: 34px 26px 38px;
+    }
+
+    .error-content h1 {
+        font-size: 2.15rem;
+    }
+
+    .error-message {
+        font-size: .94rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .error-primary {
+        transition: none;
+    }
+}

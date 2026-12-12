@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 class AuthSessionTest extends TestCase
@@ -26,7 +27,25 @@ class AuthSessionTest extends TestCase
         ])->assertRedirect(route('home'));
 
         $this->assertAuthenticatedAs($user);
-        $this->get(route('admin.dashboard'))->assertForbidden();
+        $this->get(route('admin.dashboard'))
+            ->assertForbidden()
+            ->assertSee("Sorry, you don't have permission");
+    }
+
+    public function test_unknown_pages_show_a_friendly_not_found_page(): void
+    {
+        $this->get('/page-that-does-not-exist')
+            ->assertNotFound()
+            ->assertSee("We couldn't find that page");
+    }
+
+    public function test_service_outages_show_a_friendly_maintenance_page(): void
+    {
+        Route::get('/test-maintenance-page', fn () => abort(503));
+
+        $this->get('/test-maintenance-page')
+            ->assertStatus(503)
+            ->assertSee("We'll be back soon");
     }
 
     public function test_remember_me_sign_in_sets_the_users_remember_token(): void
