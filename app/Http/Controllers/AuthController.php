@@ -36,15 +36,16 @@ class AuthController extends Controller
 
         $data = $validator->validated();
 
-        User::create([
+        $user = User::create([
             'name' => explode('@', $data['email'], 2)[0],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
         ]);
+        $user->sendEmailVerificationNotification();
 
         return redirect()
             ->route('home', ['auth' => 'login'])
-            ->with('status', 'Account created successfully. Please sign in.');
+            ->with('status', 'A verification email has been sent. Please check your inbox.');
     }
 
     /**
