@@ -68,7 +68,7 @@ Route::get('/products', function () {
 
     return view('products', [
         'products' => $products,
-        'colors' => $products->pluck('color')->unique()->sort()->values(),
+        'categories' => $products->pluck('color')->unique()->sort()->values(),
         'maximumPrice' => (float) $products->max('price'),
     ]);
 })->name('products');

@@ -23,7 +23,8 @@ class ProductManagementTest extends TestCase
             ->get(route('admin.products'))
             ->assertOk()
             ->assertSee('Honeycomb Flavor Chips')
-            ->assertSee('Add a product');
+            ->assertSee('Add a product')
+            ->assertSee('Category');
 
         $this->actingAs($admin)
             ->post(route('admin.products.store'), [
@@ -107,9 +108,10 @@ class ProductManagementTest extends TestCase
 
         $this->get(route('products'))
             ->assertOk()
+            ->assertSee('Category')
             ->assertSee('Lavender Tea')
             ->assertSee('value="lavender"', false)
-            ->assertSee('data-color="lavender"', false)
+            ->assertSee('data-category="lavender"', false)
             ->assertSee('max="18.75"', false)
             ->assertDontSee('Hidden Sample')
             ->assertDontSee('value="invisible"', false);

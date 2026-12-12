@@ -218,49 +218,21 @@
     color: #ab9f97;
 }
 
-.color-option {
+.category-option {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     margin-top: 11px;
     color: #62564d;
     font-size: .8rem;
     cursor: pointer;
 }
 
-.color-option input {
+.category-option input {
     width: 15px;
     height: 15px;
     margin: 0;
     accent-color: var(--spice);
-}
-
-.color-swatch {
-    width: 14px;
-    height: 14px;
-    border: 1px solid rgba(30, 20, 12, .16);
-    border-radius: 50%;
-    background: #bd936b;
-}
-
-.swatch-dark {
-    background: #302921;
-}
-
-.swatch-red {
-    background: #cf2925;
-}
-
-.swatch-blue {
-    background: #176fbd;
-}
-
-.swatch-green {
-    background: #218548;
-}
-
-.swatch-golden {
-    background: #efad13;
 }
 
 .price-range {
@@ -388,7 +360,7 @@
     transform: scale(1.035);
 }
 
-.pack-color-label {
+.pack-category-label {
     position: absolute;
     z-index: 1;
     top: 11px;
@@ -493,7 +465,7 @@
 
 .filter-reset:focus-visible,
 .sort-control select:focus-visible,
-.color-option input:focus-visible,
+.category-option input:focus-visible,
 .price-range:focus-visible {
     outline: 3px solid #cf9145;
     outline-offset: 3px;
@@ -672,7 +644,7 @@
         height: 175px;
     }
 
-    .pack-color-label {
+    .pack-category-label {
         top: 7px;
         left: 6px;
         padding: 5px 7px;

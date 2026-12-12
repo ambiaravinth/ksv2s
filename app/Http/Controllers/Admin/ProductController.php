@@ -29,7 +29,7 @@ class ProductController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $validator = Validator::make($request->all(), $this->rules());
+        $validator = Validator::make($request->all(), $this->rules(), [], ['color' => 'category']);
 
         if ($validator->fails()) {
             return redirect()
@@ -52,7 +52,7 @@ class ProductController extends Controller
 
     public function update(Request $request, Product $product): RedirectResponse
     {
-        $validator = Validator::make($request->all(), $this->rules());
+        $validator = Validator::make($request->all(), $this->rules(), [], ['color' => 'category']);
         $errorBag = 'product-'.$product->id;
 
         if ($validator->fails()) {

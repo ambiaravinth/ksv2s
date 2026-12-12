@@ -99,13 +99,13 @@
                             <span>Recently updated</span>
                             <img
                                 src="{{ $product->imageUrl() }}"
-                                alt="{{ $product->brand }} {{ $product->name }}, {{ $product->color }} {{ $product->pack_size }} pack"
+                                alt="{{ $product->brand }} {{ $product->name }}, category {{ $product->color }}, {{ $product->pack_size }} pack"
                                 loading="lazy">
                         </div>
                         <div class="home-latest-details">
                             <p class="home-latest-brand">{{ $product->brand }}</p>
                             <h3>{{ $product->name }}</h3>
-                            <p class="home-latest-variant">{{ $product->color }} <span aria-hidden="true">·</span> {{ $product->pack_size }}</p>
+                            <p class="home-latest-variant">Category: {{ $product->color }} <span aria-hidden="true">·</span> {{ $product->pack_size }}</p>
                             <strong class="home-latest-price">₹{{ number_format((float) $product->price, 2) }}</strong>
                         </div>
                     </article>

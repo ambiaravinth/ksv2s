@@ -84,13 +84,12 @@
                         </div>
                     </div>
 
-                    <fieldset class="filter-group filter-colors">
-                        <legend class="filter-label">Color</legend>
-                        @foreach ($colors as $color)
-                            <label class="color-option">
-                                <input type="checkbox" name="product-color" value="{{ \Illuminate\Support\Str::slug($color) }}">
-                                <span class="color-swatch swatch-{{ \Illuminate\Support\Str::slug($color) }}" aria-hidden="true"></span>
-                                <span>{{ $color }}</span>
+                    <fieldset class="filter-group filter-categories">
+                        <legend class="filter-label">Category</legend>
+                        @foreach ($categories as $category)
+                            <label class="category-option">
+                                <input type="checkbox" name="product-category" value="{{ \Illuminate\Support\Str::slug($category) }}">
+                                <span>{{ $category }}</span>
                             </label>
                         @endforeach
                     </fieldset>
@@ -127,15 +126,15 @@
                             <article
                                 class="catalog-card"
                                 data-order="{{ $product->sort_order }}"
-                                data-color="{{ \Illuminate\Support\Str::slug($product->color) }}"
-                                data-color-label="{{ $product->color }}"
+                                data-category="{{ \Illuminate\Support\Str::slug($product->color) }}"
+                                data-category-label="{{ $product->color }}"
                                 data-price="{{ $product->price }}"
                                 data-name="{{ $product->brand }} {{ $product->name }} {{ $product->color }} {{ $product->pack_size }} {{ $product->description }}">
                                 <div class="catalog-card-image">
-                                    <span class="pack-color-label">{{ $product->color }}</span>
+                                    <span class="pack-category-label">{{ $product->color }}</span>
                                     <img
                                         src="{{ $product->imageUrl() }}"
-                                        alt="{{ $product->brand }} {{ $product->name }} in {{ $product->color }} color, {{ $product->pack_size }} pack"
+                                        alt="{{ $product->brand }} {{ $product->name }}, category {{ $product->color }}, {{ $product->pack_size }} pack"
                                         loading="lazy">
                                 </div>
                                 <div class="catalog-card-body">
@@ -143,7 +142,7 @@
                                     <h3>{{ $product->name }}</h3>
                                     <p class="catalog-description">{{ $product->description }}</p>
                                     <div class="catalog-tags">
-                                        <span><i class="bi bi-palette" aria-hidden="true"></i> {{ $product->color }}</span>
+                                        <span><i class="bi bi-tag" aria-hidden="true"></i> Category: {{ $product->color }}</span>
                                         <span><i class="bi bi-box-seam" aria-hidden="true"></i> {{ $product->pack_size }}</span>
                                     </div>
                                     <div class="catalog-price">
@@ -195,7 +194,7 @@
         const catalogGrid = document.getElementById('catalog-grid');
         const productCards = Array.from(catalogGrid.querySelectorAll('.catalog-card'));
         const searchInput = document.getElementById('product-search');
-        const colorFilters = document.querySelectorAll('input[name="product-color"]');
+        const categoryFilters = document.querySelectorAll('input[name="product-category"]');
         const priceLimit = document.getElementById('price-limit');
         const priceLimitValue = document.getElementById('price-limit-value');
         const sortSelect = document.getElementById('catalog-sort');
@@ -204,7 +203,7 @@
 
         function updateCatalog() {
             const searchTerm = searchInput.value.trim().toLowerCase();
-            const selectedColors = Array.from(colorFilters)
+            const selectedCategories = Array.from(categoryFilters)
                 .filter((filter) => filter.checked)
                 .map((filter) => filter.value);
             const maximumPrice = Number(priceLimit.value);
@@ -212,22 +211,22 @@
             const sortedCards = productCards.slice().sort((first, second) => {
                 const firstName = first.dataset.name.toLowerCase();
                 const secondName = second.dataset.name.toLowerCase();
-                const colorOrder = first.dataset.colorLabel.localeCompare(second.dataset.colorLabel);
+                const categoryOrder = first.dataset.categoryLabel.localeCompare(second.dataset.categoryLabel);
                 const priceDifference = Number(first.dataset.price) - Number(second.dataset.price);
 
-                if (sortOrder === 'name-asc') return firstName.localeCompare(secondName) || colorOrder;
-                if (sortOrder === 'name-desc') return secondName.localeCompare(firstName) || -colorOrder;
-                if (sortOrder === 'price-asc') return priceDifference || colorOrder;
-                if (sortOrder === 'price-desc') return -priceDifference || -colorOrder;
+                if (sortOrder === 'name-asc') return firstName.localeCompare(secondName) || categoryOrder;
+                if (sortOrder === 'name-desc') return secondName.localeCompare(firstName) || -categoryOrder;
+                if (sortOrder === 'price-asc') return priceDifference || categoryOrder;
+                if (sortOrder === 'price-desc') return -priceDifference || -categoryOrder;
                 return Number(first.dataset.order) - Number(second.dataset.order);
             });
             let visibleCount = 0;
 
             sortedCards.forEach((card) => {
                 const matchesSearch = card.dataset.name.toLowerCase().includes(searchTerm);
-                const matchesColor = selectedColors.length === 0 || selectedColors.includes(card.dataset.color);
+                const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(card.dataset.category);
                 const matchesPrice = Number(card.dataset.price) <= maximumPrice;
-                const isVisible = matchesSearch && matchesColor && matchesPrice;
+                const isVisible = matchesSearch && matchesCategory && matchesPrice;
 
                 card.hidden = !isVisible;
                 if (isVisible) visibleCount += 1;
@@ -240,13 +239,13 @@
         }
 
         searchInput.addEventListener('input', updateCatalog);
-        colorFilters.forEach((filter) => filter.addEventListener('change', updateCatalog));
+        categoryFilters.forEach((filter) => filter.addEventListener('change', updateCatalog));
         priceLimit.addEventListener('input', updateCatalog);
         sortSelect.addEventListener('change', updateCatalog);
 
         document.getElementById('filter-reset').addEventListener('click', () => {
             searchInput.value = '';
-            colorFilters.forEach((filter) => {
+            categoryFilters.forEach((filter) => {
                 filter.checked = false;
             });
             priceLimit.value = priceLimit.max;

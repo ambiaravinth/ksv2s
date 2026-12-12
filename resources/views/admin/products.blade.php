@@ -41,7 +41,7 @@
                     @error('brand', 'createProduct')<small class="admin-field-error">{{ $message }}</small>@enderror
                 </label>
                 <label class="admin-user-field">
-                    <span>Color / variant</span>
+                    <span>Category</span>
                     <input name="color" type="text" value="{{ old('color') }}" maxlength="60" required>
                     @error('color', 'createProduct')<small class="admin-field-error">{{ $message }}</small>@enderror
                 </label>
@@ -87,7 +87,7 @@
         </div>
         <div class="admin-table-scroll">
             <table class="admin-table admin-products-table">
-                <thead><tr><th>Product</th><th>Color</th><th>Pack size</th><th>Price</th><th>Status</th><th>Manage</th></tr></thead>
+                <thead><tr><th>Product</th><th>Category</th><th>Pack size</th><th>Price</th><th>Status</th><th>Manage</th></tr></thead>
                 <tbody>
                     @forelse ($products as $product)
                         <tr>
@@ -120,7 +120,7 @@
                                             @endif
                                             <label class="admin-user-field"><span>Product name</span><input name="name" type="text" value="{{ old('product.'.$product->id.'.name', $product->name) }}" maxlength="150" required>@error('name', 'product-'.$product->id)<small class="admin-field-error">{{ $message }}</small>@enderror</label>
                                             <label class="admin-user-field"><span>Brand</span><input name="brand" type="text" value="{{ old('product.'.$product->id.'.brand', $product->brand) }}" maxlength="100" required>@error('brand', 'product-'.$product->id)<small class="admin-field-error">{{ $message }}</small>@enderror</label>
-                                            <label class="admin-user-field"><span>Color / variant</span><input name="color" type="text" value="{{ old('product.'.$product->id.'.color', $product->color) }}" maxlength="60" required>@error('color', 'product-'.$product->id)<small class="admin-field-error">{{ $message }}</small>@enderror</label>
+                                            <label class="admin-user-field"><span>Category</span><input name="color" type="text" value="{{ old('product.'.$product->id.'.color', $product->color) }}" maxlength="60" required>@error('color', 'product-'.$product->id)<small class="admin-field-error">{{ $message }}</small>@enderror</label>
                                             <label class="admin-user-field"><span>Pack size</span><input name="pack_size" type="text" value="{{ old('product.'.$product->id.'.pack_size', $product->pack_size) }}" maxlength="40" required>@error('pack_size', 'product-'.$product->id)<small class="admin-field-error">{{ $message }}</small>@enderror</label>
                                             <label class="admin-user-field"><span>Price (₹)</span><input name="price" type="number" value="{{ old('product.'.$product->id.'.price', $product->price) }}" min="0.01" max="9999999.99" step="0.01" required>@error('price', 'product-'.$product->id)<small class="admin-field-error">{{ $message }}</small>@enderror</label>
                                             <label class="admin-user-field"><span>Sort order</span><input name="sort_order" type="number" value="{{ old('product.'.$product->id.'.sort_order', $product->sort_order) }}" min="0" max="999999" step="1">@error('sort_order', 'product-'.$product->id)<small class="admin-field-error">{{ $message }}</small>@enderror</label>
