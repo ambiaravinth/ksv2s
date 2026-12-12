@@ -1,0 +1,197 @@
+* {
+    /* color: #401703; Primary */
+
+    /* color: #eeb03e; Secondary */
+    /* color: #385e0b; SSecondary */
+
+    /* color: #f6efd5; background */
+}
+
+body {
+    background-color: black;
+}
+
+
+header {
+    width: 100%;
+    color: #f6efd5;
+
+    /* background-color: #f7f0d6; */
+    background-color: black;
+    /* background: linear-gradient(to bottom, rgb(248 240 214) 0%, rgb(247 239 214) 30%, rgb(248 240 214) 60%, rgba(14, 13, 13, 0) 100%); */
+    /* background: linear-gradient(to bottom, rgb(248 240 214), #000); */
+}
+
+header .header-logo {
+    width: 65px;
+    height: 65px;
+}
+
+header .nav-bar, header .lab-menu {
+    display: flex;
+}
+
+header .menu-btn{
+    display: none;
+}
+
+header .mobile-menu .list-group{
+    border-radius: 0;
+}
+
+header .mobile-menu .list-group .nav-item{
+    text-decoration: none;
+}
+
+header .nav-bar .nav-item {
+    text-decoration: none;
+    font-weight: 700;
+    /* text-shadow: 2px 2px 3px #11cf1a; */
+    /* text-shadow: 0 0 10px #00ffff; */
+    /* text-shadow: 2px 2px 4px #e00d0d, 0 0 10px #eedf08; */
+    color: #f6efd5;
+    text-shadow: #ffcc00 1px 0 10px;
+}
+
+header .account-info .active .dp {
+    width: 50px;
+    height: 50px;
+}
+
+header .account-info .active .dropdown-toggle::after {
+    display: none;
+}
+
+header .mobile-menu {
+    width: max-content !important;
+}
+
+header .mobile-menu .offcanvas-body{
+    padding: 0;
+}
+
+
+.banner {
+    background-image: linear-gradient(to bottom,
+            rgb(0, 0, 0) 0%,
+            rgba(255, 255, 255, 0) 25%,
+            rgba(255, 255, 255, 0) 50%,
+            rgba(255, 255, 255, 0) 75%,
+            rgba(0, 0, 0) 100%),
+        url('./images/background/back001.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 85dvh;
+    position: relative;
+}
+
+.banner-content {
+    position: absolute;
+    top: 30%;
+    left: 2%;
+    width: 98%;
+    justify-content: center;
+    align-items: center;
+    display: grid;
+    color: white;
+
+}
+
+.banner .banner-content h6,
+.banner .banner-content h5 {
+    font-weight: 600;
+    text-shadow: 1px 1px 1px white;
+}
+
+.banner .banner-content h1 {
+    font-weight: 700;
+    text-shadow: 1px 1px 2px red, 0 0 1em blue, 0 0 0.2em blue;
+}
+
+section {
+    width: 100%;
+}
+
+section .special-offers {
+    text-align: center;
+    color: white;
+}
+
+section .special-offers .scroll-window {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+
+section .special-offers .scroll-window::-webkit-scrollbar {
+    display: none;
+}
+
+section .special-offers .scroll-window section.card {
+    min-width: 240px;
+    max-width: 240px;
+    background-color: transparent;
+    color: white;
+    border-color: white;
+}
+
+section .special-offers .scroll-window section.card .card-header {
+    border-bottom: none;
+    background-color: transparent;
+}
+
+section .special-offers .scroll-window section.card .card-header img {
+    width: 200px;
+}
+
+
+section .special-products {
+    text-align: center;
+    color: white;
+}
+
+section .special-products .list-window {
+    display: flex;
+}
+
+section .special-products .list-window .card {
+    min-width: 240px;
+    max-width: 240px;
+}
+
+section .special-products .list-window .card .card-header {
+    border-bottom: none;
+    background-color: transparent;
+}
+
+section .special-products .list-window .card .card-header img {
+    width: 200px;
+}
+
+
+
+
+
+
+footer .footer-cont {
+    display: flex;
+    justify-content: space-between;
+}
+
+footer .rights-cont {
+    display: flex;
+}
+
+footer .copyright {
+    width: 60%;
+    text-align: end;
+}
+
+footer .developer {
+    width: 40%;
+    text-align: end;
+}

@@ -1,0 +1,115 @@
+@media (max-width: 768px) {
+
+    header .header-logo {
+        width: 50px;
+        height: 50px;
+    }
+
+    .banner-content {
+        top: 15%;
+        left: 5%;
+        width: 95%;
+    }
+
+
+
+
+    section .special-offers .scroll-window section.card {
+        min-width: 195px;
+        max-width: 195px;
+    }
+
+    section .special-offers .scroll-window section.card .card-header img {
+        width: 150px;
+    }
+
+
+    section .special-products .list-window .card {
+        min-width: 220px;
+        max-width: 220px;
+    }
+
+    section .special-products .list-window .card .card-header img {
+        width: 150px;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}

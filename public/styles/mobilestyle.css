@@ -1,0 +1,196 @@
+@media (max-width: 425px) {
+
+    header .header-logo {
+        width: 50px;
+        height: 50px;
+    }
+
+    header .nav-bar, header .lab-menu {
+        display: none;
+    }
+
+    header .menu-btn {
+        display: block;
+    }
+
+    header .account-info .active .username {
+        display: none;
+    }
+
+    header .account-info .active .cart {
+        display: none;
+    }
+
+
+
+
+
+    .banner-content {
+        top: 10%;
+        left: 5%;
+        width: 95%;
+    }
+
+
+
+
+    section .special-offers .scroll-window section.card {
+        min-width: 150px;
+        max-width: 150px;
+    }
+
+    section .special-offers .scroll-window section.card .card-header img {
+        width: 100px;
+    }
+
+    section .special-offers .scroll-window section.card .card-body a span {
+        display: none;
+    }
+
+
+    section .special-products .list-window .card {
+        min-width: 190px;
+        max-width: 190px;
+    }
+
+    section .special-products .list-window .card .card-header img {
+        width: 140px;
+    }
+
+    section .special-products .list-window .card .card-body a span {
+        display: none;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    footer .footer-cont {
+        display: block;
+        justify-content: auto;
+    }
+
+    footer .rights-cont {
+        display: block;
+    }
+
+    footer .copyright {
+        width: 100%;
+        text-align: center;
+    }
+
+    footer .developer {
+        width: 100%;
+        text-align: center;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
