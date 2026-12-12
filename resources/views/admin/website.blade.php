@@ -18,13 +18,6 @@
         <div class="website-preview-mark" aria-hidden="true"><img src="{{ $settings->logoUrl() }}" alt=""></div>
     </section>
 
-    @if (session('siteSettingsStatus'))
-        <div class="admin-data-notice admin-data-notice-success" role="status">{{ session('siteSettingsStatus') }}</div>
-    @endif
-    @if ($errors->getBag('siteSettings')->any())
-        <div class="admin-data-notice admin-data-notice-error" role="alert">{{ $errors->getBag('siteSettings')->first() }}</div>
-    @endif
-
     <section class="website-settings-grid" aria-label="Website content settings">
         <article class="admin-panel website-setting-card">
             <div class="website-setting-heading">
@@ -180,14 +173,6 @@
                 <p>Add the profile and contact links to show in the public footer. Leave a field empty to hide its icon.</p>
             </div>
         </div>
-
-        @if (session('status'))
-            <div class="admin-data-notice admin-data-notice-success" role="status">{{ session('status') }}</div>
-        @endif
-
-        @if ($errors->has('links'))
-            <div class="admin-data-notice admin-data-notice-error" role="alert">{{ $errors->first('links') }}</div>
-        @endif
 
         <form class="website-social-form" method="post" action="{{ route('admin.website.social-links') }}">
             @csrf

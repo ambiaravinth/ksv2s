@@ -269,30 +269,6 @@
     background: var(--spice-dark);
 }
 
-.profile-alert {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    margin: 0 0 16px;
-    padding: 12px 14px;
-    border: 1px solid;
-    border-radius: 9px;
-    font-size: .8rem;
-    line-height: 1.5;
-}
-
-.profile-alert-success {
-    border-color: #c9dfce;
-    color: #285d38;
-    background: #f0f8f1;
-}
-
-.profile-alert-error {
-    border-color: #ebc8c0;
-    color: #8e3026;
-    background: #fff5f2;
-}
-
 .profile-back-link {
     display: inline-flex;
     align-items: center;

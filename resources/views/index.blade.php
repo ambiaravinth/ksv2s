@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="{{ asset('styles/bootstrap/bootstrap-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('styles/fonts/Domine.css') }}">
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/toast.css') }}">
 </head>
 <body>
     <div class="announcement">
@@ -171,5 +172,6 @@
     </script>
     <script src="{{ asset('styles/auth-dialog.js') }}"></script>
     @include('partials.app-loader')
+    @include('partials.toasts')
 </body>
 </html>

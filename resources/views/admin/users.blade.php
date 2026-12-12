@@ -10,14 +10,6 @@
 @endsection
 
 @section('content')
-    @if (session('status'))
-        <div class="admin-data-notice admin-data-notice-success" role="status">{{ session('status') }}</div>
-    @endif
-
-    @if ($errors->any())
-        <div class="admin-data-notice admin-data-notice-error" role="alert">{{ $errors->first() }}</div>
-    @endif
-
     <div class="admin-stat-row">
         <article class="admin-stat-card"><span class="admin-stat-icon metric-green"><i class="bi bi-people" aria-hidden="true"></i></span><span><small>Normal users</small><strong>{{ $normalUserCount }}</strong></span></article>
         <article class="admin-stat-card"><span class="admin-stat-icon metric-spice"><i class="bi bi-shield-lock" aria-hidden="true"></i></span><span><small>Admins</small><strong>{{ $adminCount }}</strong></span></article>

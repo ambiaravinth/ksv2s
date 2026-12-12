@@ -4,13 +4,6 @@
 @section('description', 'Create permission keys and control which roles receive them.')
 
 @section('content')
-    @if (session('status'))
-        <div class="admin-data-notice admin-data-notice-success" role="status">{{ session('status') }}</div>
-    @endif
-    @if ($errors->any())
-        <div class="admin-data-notice admin-data-notice-error" role="alert">{{ $errors->first() }}</div>
-    @endif
-
     <section class="admin-panel admin-user-create-panel">
         <div class="admin-panel-heading">
             <div><h2>Create a permission</h2><p>Permission keys use lowercase letters, numbers, dots, underscores, and hyphens.</p></div>

@@ -8,13 +8,6 @@
 @endsection
 
 @section('content')
-    @if (session('status'))
-        <div class="admin-data-notice admin-data-notice-success" role="status">{{ session('status') }}</div>
-    @endif
-    @if ($errors->any())
-        <div class="admin-data-notice admin-data-notice-error" role="alert">{{ $errors->first() }}</div>
-    @endif
-
     <section class="admin-panel admin-user-create-panel" id="create-role">
         <div class="admin-panel-heading">
             <div><h2>Create a role</h2><p>New roles start with no permissions.</p></div>

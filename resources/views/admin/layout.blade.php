@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="{{ asset('styles/bootstrap/bootstrap-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('styles/fonts/Domine.css') }}">
     <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/toast.css') }}">
 </head>
 <body>
     <div class="admin-shell">
@@ -152,5 +153,6 @@
         });
     </script>
     @include('partials.app-loader')
+    @include('partials.toasts')
 </body>
 </html>

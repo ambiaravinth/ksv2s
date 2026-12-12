@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="{{ asset('styles/fonts/Domine.css') }}">
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
     <link rel="stylesheet" href="{{ asset('styles/profile.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/toast.css') }}">
 </head>
 <body class="profile-page">
     <div class="announcement">
@@ -42,18 +43,6 @@
                 <span class="profile-role"><i class="bi bi-person-check" aria-hidden="true"></i> {{ $user->roleLabel() }}</span>
             @endif
         </div>
-
-        @if (session('status'))
-            <p class="profile-alert profile-alert-success" role="status">
-                <i class="bi bi-check-circle" aria-hidden="true"></i>{{ session('status') }}
-            </p>
-        @endif
-
-        @if ($errors->any())
-            <p class="profile-alert profile-alert-error" role="alert">
-                <i class="bi bi-exclamation-circle" aria-hidden="true"></i>Please check the highlighted fields and try again.
-            </p>
-        @endif
 
         <form class="profile-card" method="post" action="{{ route('profile.update') }}">
             @csrf
@@ -232,5 +221,6 @@
         });
     </script>
     @include('partials.app-loader')
+    @include('partials.toasts')
 </body>
 </html>

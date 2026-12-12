@@ -145,4 +145,29 @@ class WebsiteManagementTest extends TestCase
             SiteSetting::query()->firstOrFail()->store_name
         );
     }
+
+    public function test_status_and_validation_messages_render_as_auto_dismissing_toasts(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+        $this->actingAs($admin)
+            ->withSession(['siteSettingsStatus' => 'Website settings updated.'])
+            ->from(route('admin.website'))
+            ->put(route('admin.website.settings'), [
+                'section' => 'identity',
+                'store_name' => '',
+                'tagline' => 'A test tagline.',
+            ])
+            ->assertRedirect(route('admin.website'));
+
+        $this->get(route('admin.website'))
+            ->assertOk()
+            ->assertSee('styles/toast.css')
+            ->assertSee('popover="manual"', false)
+            ->assertSee('Website settings updated.')
+            ->assertSee('The store name field is required.')
+            ->assertSee('window.setTimeout(() => dismissToast(toast), 3000)', false)
+            ->assertDontSee('admin-data-notice-success')
+            ->assertDontSee('admin-data-notice-error');
+    }
 }

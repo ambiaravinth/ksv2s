@@ -8,10 +8,6 @@
 @endsection
 
 @section('content')
-    @if (session('status'))
-        <div class="admin-data-notice admin-data-notice-success" role="status">{{ session('status') }}</div>
-    @endif
-
     <div class="admin-stat-row">
         <article class="admin-stat-card"><span class="admin-stat-icon metric-spice"><i class="bi bi-box-seam" aria-hidden="true"></i></span><span><small>Total products</small><strong>{{ $products->total() }}</strong></span></article>
         <article class="admin-stat-card"><span class="admin-stat-icon metric-green"><i class="bi bi-eye" aria-hidden="true"></i></span><span><small>Visible in catalog</small><strong>{{ $activeProductCount }}</strong></span></article>
@@ -22,10 +18,6 @@
         <div class="admin-panel-heading">
             <div><h2>Add a product</h2><p>Active products appear in the public Products catalog. Images are optional.</p></div>
         </div>
-
-        @if ($errors->getBag('createProduct')->any())
-            <div class="admin-data-notice admin-data-notice-error" role="alert">{{ $errors->getBag('createProduct')->first() }}</div>
-        @endif
 
         <form class="admin-user-form admin-product-form" method="post" action="{{ route('admin.products.store') }}" enctype="multipart/form-data">
             @csrf
@@ -115,9 +107,6 @@
                                             @csrf
                                             @method('PUT')
                                             <strong>Edit product</strong>
-                                            @if ($errors->getBag('product-'.$product->id)->any())
-                                                <div class="admin-data-notice admin-data-notice-error" role="alert">{{ $errors->getBag('product-'.$product->id)->first() }}</div>
-                                            @endif
                                             <label class="admin-user-field"><span>Product name</span><input name="name" type="text" value="{{ old('product.'.$product->id.'.name', $product->name) }}" maxlength="150" required>@error('name', 'product-'.$product->id)<small class="admin-field-error">{{ $message }}</small>@enderror</label>
                                             <label class="admin-user-field"><span>Brand</span><input name="brand" type="text" value="{{ old('product.'.$product->id.'.brand', $product->brand) }}" maxlength="100" required>@error('brand', 'product-'.$product->id)<small class="admin-field-error">{{ $message }}</small>@enderror</label>
                                             <label class="admin-user-field"><span>Category</span><input name="color" type="text" value="{{ old('product.'.$product->id.'.color', $product->color) }}" maxlength="60" required>@error('color', 'product-'.$product->id)<small class="admin-field-error">{{ $message }}</small>@enderror</label>

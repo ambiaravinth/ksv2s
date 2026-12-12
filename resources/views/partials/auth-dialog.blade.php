@@ -30,13 +30,6 @@
                 <button class="auth-mode-button" type="button" data-auth-mode="register" aria-pressed="false">Create account</button>
             </div>
 
-            @if ($errors->any())
-                <p class="auth-message" role="alert">{{ $errors->first() }}</p>
-            @endif
-            @if (session('status'))
-                <p class="auth-message" role="status">{{ session('status') }}</p>
-            @endif
-
             <form class="auth-form" id="login-form" method="post" action="{{ route('login.submit') }}">
                 @csrf
                 <label for="auth-login-email">Email address</label>

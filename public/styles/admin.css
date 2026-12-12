@@ -1814,13 +1814,6 @@ a:focus-visible {
     }
 }
 
-.admin-data-notice-success {
-    border-color: #c9dfc5;
-    color: #426644;
-    background: #f0f8ed;
-}
-
-.admin-data-notice-error,
 .admin-field-error {
     border-color: #edc9c1;
     color: #9c3d2c;
