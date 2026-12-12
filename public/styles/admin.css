@@ -2108,6 +2108,77 @@ a:focus-visible {
     min-width: 860px;
 }
 
+.admin-pagination {
+    margin-top: 16px;
+}
+
+.admin-pagination nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-pagination-summary {
+    color: var(--admin-muted);
+    font-size: .7rem;
+}
+
+.admin-pagination-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-pagination-button {
+    display: inline-flex;
+    min-width: 38px;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border: 1px solid var(--admin-line);
+    border-radius: 8px;
+    color: var(--admin-spice-dark);
+    background: var(--admin-white);
+    font: inherit;
+    font-size: .7rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+
+.admin-pagination-button:hover:not([aria-disabled="true"]):not([aria-current="page"]) {
+    border-color: var(--admin-spice);
+    color: #fff;
+    background: var(--admin-spice);
+}
+
+.admin-pagination-button[aria-current="page"] {
+    border-color: var(--admin-spice);
+    color: #fff;
+    background: var(--admin-spice);
+}
+
+.admin-pagination-button[aria-disabled="true"] {
+    color: var(--admin-muted);
+    background: #f7f5f1;
+    cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+    .admin-pagination nav {
+        justify-content: center;
+    }
+
+    .admin-pagination-summary {
+        width: 100%;
+        text-align: center;
+    }
+}
+
 .admin-product-action-panel {
     width: min(460px, calc(100vw - 310px));
     min-width: 270px;

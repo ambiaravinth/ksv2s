@@ -79,6 +79,41 @@ class ProductManagementTest extends TestCase
         Storage::disk('public')->assertMissing($imagePath);
     }
 
+    public function test_product_pagination_previous_and_next_use_button_styles(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+        foreach (range(1, 16) as $number) {
+            Product::create([
+                'name' => 'Product '.$number,
+                'brand' => 'Kitchen Co',
+                'color' => 'Classic',
+                'description' => 'A sample product.',
+                'pack_size' => '100 g',
+                'price' => '12.50',
+                'is_active' => true,
+            ]);
+        }
+
+        $this->actingAs($admin)
+            ->get(route('admin.products'))
+            ->assertOk()
+            ->assertSee('<span class="admin-pagination-button" aria-disabled="true">&laquo; Previous</span>', false)
+            ->assertSee('rel="next">Next &raquo;</a>', false);
+
+        $this->get(route('admin.products', ['page' => 2]))
+            ->assertOk()
+            ->assertSee('rel="prev">&laquo; Previous</a>', false)
+            ->assertSee('<span class="admin-pagination-button" aria-disabled="true">Next &raquo;</span>', false);
+
+        User::factory()->count(20)->create();
+
+        $this->get(route('admin.users'))
+            ->assertOk()
+            ->assertSee('<span class="admin-pagination-button" aria-disabled="true">&laquo; Previous</span>', false)
+            ->assertSee('rel="next">Next &raquo;</a>', false);
+    }
+
     public function test_public_catalog_uses_active_database_products_for_cards_and_filters(): void
     {
         Product::create([

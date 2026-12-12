@@ -156,6 +156,8 @@
                 </tbody>
             </table>
         </div>
-        {{ $users->links() }}
+        <div class="admin-pagination">
+            {{ $users->links('vendor.pagination.admin') }}
+        </div>
     </section>
 @endsection
