@@ -109,8 +109,8 @@
                 </div> -->
 
                 <div class="inactive d-flex">
-                    <a href="#" class="user d-flex align-items-center ms-1">
-                        <span>SigIn/SignUp</span>
+                    <a href="{{ route('login') }}" class="user d-flex align-items-center ms-1">
+                        <span>Sign in</span>
                     </a>
                 </div>
             </div>

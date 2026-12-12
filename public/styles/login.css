@@ -1,0 +1,437 @@
+:root {
+    color-scheme: light;
+    --spice: #a5411d;
+    --spice-dark: #713019;
+    --ink: #34251e;
+    --muted: #82756e;
+    --line: #e8dfd8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 12% 15%, rgba(234, 185, 125, .22), transparent 34%),
+        #f7f3ed;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.login-page {
+    display: grid;
+    min-height: 100vh;
+    padding: clamp(20px, 5vw, 64px);
+    place-items: center;
+}
+
+.login-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(390px, .92fr);
+    width: min(100%, 1080px);
+    min-height: 640px;
+    overflow: hidden;
+    border: 1px solid rgba(95, 55, 33, .1);
+    border-radius: 24px;
+    background: #fffdfa;
+    box-shadow: 0 28px 80px rgba(62, 39, 24, .15);
+}
+
+.welcome-panel {
+    position: relative;
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(30px, 5vw, 56px);
+    overflow: hidden;
+    color: white;
+    background:
+        linear-gradient(180deg, rgba(28, 17, 11, .38), rgba(28, 17, 11, .82)),
+        url("./images/background/back001.png") center / cover,
+        #381b10;
+}
+
+.welcome-panel::after {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, .09);
+    content: "";
+    pointer-events: none;
+}
+
+.brand,
+.mobile-brand {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    font-size: .96rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.brand img,
+.mobile-brand img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.brand strong,
+.mobile-brand strong {
+    display: block;
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.welcome-copy {
+    max-width: 430px;
+    margin: 56px 0;
+}
+
+.welcome-kicker,
+.eyebrow {
+    color: #e7ae74;
+    font-size: .72rem;
+    font-weight: 750;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.welcome-copy h1 {
+    margin: 17px 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.5rem, 5vw, 4.1rem);
+    font-weight: 500;
+    letter-spacing: -.045em;
+    line-height: 1.08;
+}
+
+.welcome-copy p {
+    max-width: 360px;
+    margin: 0;
+    color: rgba(255, 255, 255, .78);
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.welcome-caption {
+    color: rgba(255, 255, 255, .75);
+    font-size: .78rem;
+}
+
+.welcome-caption i {
+    margin-right: 7px;
+    color: #e7ae74;
+}
+
+.form-panel {
+    align-self: center;
+    width: 100%;
+    max-width: 490px;
+    margin: 0 auto;
+    padding: clamp(36px, 5vw, 62px);
+}
+
+.mobile-brand {
+    display: none;
+}
+
+.form-heading {
+    margin-bottom: 30px;
+}
+
+.form-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 23px;
+    place-items: center;
+    border-radius: 15px;
+    color: var(--spice);
+    background: #f9eee6;
+    font-size: 1.25rem;
+}
+
+.form-heading .eyebrow {
+    margin: 0 0 9px;
+    color: var(--spice);
+}
+
+.form-heading h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.7rem, 3vw, 2.15rem);
+    font-weight: 600;
+    letter-spacing: -.035em;
+}
+
+.subheading {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: .91rem;
+}
+
+.form-panel form > label,
+.password-label label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: .83rem;
+    font-weight: 650;
+}
+
+.input-wrap {
+    display: flex;
+    min-height: 52px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 21px;
+    padding: 0 15px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: #9a8b82;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.input-wrap:focus-within {
+    border-color: var(--spice);
+    box-shadow: 0 0 0 3px rgba(165, 65, 29, .1);
+}
+
+.input-wrap > i {
+    flex: 0 0 auto;
+}
+
+.input-wrap input {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    color: var(--ink);
+    background: transparent;
+    font: inherit;
+    font-size: .9rem;
+}
+
+.input-wrap input::placeholder {
+    color: #b1a69f;
+}
+
+.password-label {
+    display: flex;
+    justify-content: space-between;
+}
+
+.password-toggle {
+    display: grid;
+    width: 34px;
+    height: 38px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 0;
+    color: #82756e;
+    background: transparent;
+    cursor: pointer;
+}
+
+.remember-option {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 9px;
+    margin: 1px 0 22px;
+    color: #655951;
+    font-size: .83rem;
+    cursor: pointer;
+}
+
+.remember-option input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--spice);
+}
+
+.submit-button {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    background: var(--spice);
+    font: inherit;
+    font-size: .91rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.submit-button:hover {
+    transform: translateY(-1px);
+    background: var(--spice-dark);
+}
+
+.submit-button:focus-visible,
+.password-toggle:focus-visible,
+.brand:focus-visible,
+.mobile-brand:focus-visible,
+.back-link:focus-visible {
+    outline: 3px solid #e7ae74;
+    outline-offset: 3px;
+}
+
+.form-message {
+    min-height: 1.25em;
+    margin: 12px 0 0;
+    color: var(--spice-dark);
+    font-size: .8rem;
+    line-height: 1.5;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 21px;
+    color: var(--spice-dark);
+    font-size: .85rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.security-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 32px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid #eee8e2;
+    color: #8d817a;
+    font-size: .75rem;
+}
+
+.security-note i {
+    color: #668056;
+    font-size: .95rem;
+}
+
+@media (max-width: 850px) {
+    .login-page {
+        padding: 28px;
+    }
+
+    .login-card {
+        grid-template-columns: 1fr;
+        width: min(100%, 560px);
+        min-height: 0;
+    }
+
+    .welcome-panel {
+        min-height: 225px;
+        padding: 28px 34px;
+    }
+
+    .welcome-copy {
+        margin: 25px 0;
+    }
+
+    .welcome-copy h1 {
+        max-width: 440px;
+        font-size: clamp(2rem, 6vw, 2.7rem);
+    }
+
+    .welcome-copy p,
+    .welcome-caption {
+        display: none;
+    }
+
+    .form-panel {
+        max-width: none;
+        padding: 38px clamp(28px, 8vw, 58px) 32px;
+    }
+}
+
+@media (max-width: 520px) {
+    .login-page {
+        min-height: 100svh;
+        padding: 14px;
+    }
+
+    .login-card {
+        border-radius: 18px;
+    }
+
+    .welcome-panel {
+        min-height: 154px;
+        padding: 19px 23px;
+        background-position: center 62%;
+    }
+
+    .brand img,
+    .mobile-brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand {
+        font-size: .88rem;
+    }
+
+    .welcome-copy {
+        margin: 18px 0 0;
+    }
+
+    .welcome-copy h1 {
+        margin: 0;
+        font-size: clamp(1.55rem, 7vw, 2rem);
+    }
+
+    .welcome-kicker,
+    .welcome-caption {
+        display: none;
+    }
+
+    .form-panel {
+        padding: 26px 23px 24px;
+    }
+
+    .form-heading {
+        margin-bottom: 24px;
+    }
+
+    .form-icon {
+        display: none;
+    }
+
+    .security-note {
+        margin-top: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
