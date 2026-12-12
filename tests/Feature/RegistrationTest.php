@@ -23,12 +23,14 @@ class RegistrationTest extends TestCase
             'email' => 'cook@example.com',
             'password' => 'secret-password',
             'password_confirmation' => 'secret-password',
+            'role' => User::ROLE_SUPERADMIN,
         ]);
 
         $response->assertRedirect(route('home', ['auth' => 'login']));
         $this->assertDatabaseHas('users', [
             'email' => 'cook@example.com',
             'name' => 'cook',
+            'role' => User::ROLE_NORMAL,
             'email_verified_at' => null,
         ]);
 

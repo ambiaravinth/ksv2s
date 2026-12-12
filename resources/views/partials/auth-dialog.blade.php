@@ -37,11 +37,12 @@
                 <p class="auth-message" role="status">{{ session('status') }}</p>
             @endif
 
-            <form class="auth-form" id="login-form">
+            <form class="auth-form" id="login-form" method="post" action="{{ route('login.submit') }}">
+                @csrf
                 <label for="auth-login-email">Email address</label>
                 <div class="auth-input-wrap">
                     <i class="bi bi-envelope" aria-hidden="true"></i>
-                    <input id="auth-login-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+                    <input id="auth-login-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" value="{{ old('email') }}" required>
                 </div>
 
                 <label for="auth-login-password">Password</label>

@@ -3,7 +3,11 @@
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Admin\PermissionController;
+use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\EmailVerificationController;
+use App\Models\User;
 
 Route::get('/', function () {
     return view('index');
@@ -24,7 +28,9 @@ Route::get('/email/verify/{id}/{hash}', EmailVerificationController::class)
     ->middleware(['signed', 'throttle:6,1'])
     ->name('verification.verify');
 
-Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+Route::post('/login', [AuthController::class, 'login'])
+    ->middleware('throttle:6,1')
+    ->name('login.submit');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout.submit');
 
 
@@ -32,28 +38,75 @@ Route::get('/products', function () {
     return view('products');
 })->name('products');
 
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', function () {
-        return view('admin.dashboard');
-    })->name('dashboard');
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware('auth')
+    ->group(function () {
+        Route::get('/', function () {
+            return view('admin.dashboard');
+        })->middleware('permission:'.User::PERMISSION_ADMIN_DASHBOARD)->name('dashboard');
 
-    Route::get('/users', function () {
-        return view('admin.users');
-    })->name('users');
+        Route::get('/users', [AdminUserController::class, 'index'])
+            ->middleware('permission:'.User::PERMISSION_USERS_VIEW)
+            ->name('users');
+        Route::post('/users', [AdminUserController::class, 'store'])
+            ->middleware('permission:'.User::PERMISSION_CREATE_USERS)
+            ->name('users.store');
+        Route::put('/users/{user}', [AdminUserController::class, 'update'])
+            ->middleware('permission:'.User::PERMISSION_EDIT_USERS)
+            ->name('users.update');
+        Route::patch('/users/{user}/role', [AdminUserController::class, 'assignRole'])
+            ->middleware('permission:'.User::PERMISSION_ASSIGN_ROLES)
+            ->name('users.assign-role');
+        Route::patch('/users/{user}/deactivate', [AdminUserController::class, 'deactivate'])
+            ->middleware('permission:'.User::PERMISSION_DEACTIVATE_USERS)
+            ->name('users.deactivate');
+        Route::patch('/users/{user}/activate', [AdminUserController::class, 'activate'])
+            ->middleware('permission:'.User::PERMISSION_ACTIVATE_USERS)
+            ->name('users.activate');
 
-    Route::get('/products', function () {
-        return view('admin.products');
-    })->name('products');
+        Route::get('/roles', [RoleController::class, 'index'])
+            ->middleware('permission:'.User::PERMISSION_MANAGE_ROLES)
+            ->name('roles');
+        Route::post('/roles', [RoleController::class, 'store'])
+            ->middleware('permission:'.User::PERMISSION_MANAGE_ROLES)
+            ->name('roles.store');
+        Route::put('/roles/{role}/name', [RoleController::class, 'updateName'])
+            ->middleware('permission:'.User::PERMISSION_MANAGE_ROLES)
+            ->name('roles.update-name');
+        Route::put('/roles/{role}/permissions', [RoleController::class, 'updatePermissions'])
+            ->middleware('permission:'.User::PERMISSION_MANAGE_ROLES)
+            ->name('roles.update-permissions');
+        Route::delete('/roles/{role}', [RoleController::class, 'destroy'])
+            ->middleware('permission:'.User::PERMISSION_MANAGE_ROLES)
+            ->name('roles.destroy');
 
-    Route::get('/orders', function () {
-        return view('admin.orders');
-    })->name('orders');
+        Route::get('/permissions', [PermissionController::class, 'index'])
+            ->middleware('permission:'.User::PERMISSION_MANAGE_PERMISSIONS)
+            ->name('permissions');
+        Route::post('/permissions', [PermissionController::class, 'store'])
+            ->middleware('permission:'.User::PERMISSION_MANAGE_PERMISSIONS)
+            ->name('permissions.store');
+        Route::put('/permissions/{permission}', [PermissionController::class, 'update'])
+            ->middleware('permission:'.User::PERMISSION_MANAGE_PERMISSIONS)
+            ->name('permissions.update');
+        Route::delete('/permissions/{permission}', [PermissionController::class, 'destroy'])
+            ->middleware('permission:'.User::PERMISSION_MANAGE_PERMISSIONS)
+            ->name('permissions.destroy');
 
-    Route::get('/stocks', function () {
-        return view('admin.stocks');
-    })->name('stocks');
+        Route::get('/products', function () {
+            return view('admin.products');
+        })->middleware('permission:products.manage')->name('products');
 
-    Route::get('/website', function () {
-        return view('admin.website');
-    })->name('website');
-});
+        Route::get('/orders', function () {
+            return view('admin.orders');
+        })->middleware('permission:orders.manage')->name('orders');
+
+        Route::get('/stocks', function () {
+            return view('admin.stocks');
+        })->middleware('permission:stocks.manage')->name('stocks');
+
+        Route::get('/website', function () {
+            return view('admin.website');
+        })->middleware('permission:website.manage')->name('website');
+    });

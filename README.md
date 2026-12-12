@@ -1,2 +1,15 @@
 # ksv2s
 Kavin Kumar's Veetu Samayal 
+
+## User roles and permissions
+
+Public registrations are assigned the `normal` role. The built-in `superadmin`, `admin`, and `normal` roles have editable permissions; admins and superadmins can also create custom roles and permissions from the admin workspace. Permissions control access to the dashboard, user management, roles, permissions, products, orders, stock, and website sections. A custom permission only grants access to a feature when that feature checks its key.
+
+Admins can edit and deactivate normal users and admins. Only superadmins can manage superadmin accounts or their permissions. User removal is reversible deactivation; built-in roles and permissions cannot be deleted, and the last superadmin's core access is protected.
+
+Run `php artisan migrate` before creating accounts so the role column is available. To establish the initial superadmin, register and verify that account, set `SUPERADMIN_EMAIL` in `.env` to its email, then run:
+
+```sh
+php artisan config:clear
+php artisan db:seed --class=PromoteConfiguredSuperadminSeeder
+```

@@ -20,24 +20,46 @@
 
             <p class="admin-nav-label">Workspace</p>
             <nav class="admin-nav" aria-label="Admin pages">
-                <a class="admin-nav-link{{ request()->routeIs('admin.dashboard') ? ' active' : '' }}" href="{{ route('admin.dashboard') }}"{{ request()->routeIs('admin.dashboard') ? ' aria-current=page' : '' }}>
-                    <i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Dashboard</span>
-                </a>
-                <a class="admin-nav-link{{ request()->routeIs('admin.users') ? ' active' : '' }}" href="{{ route('admin.users') }}"{{ request()->routeIs('admin.users') ? ' aria-current=page' : '' }}>
-                    <i class="bi bi-people" aria-hidden="true"></i><span>Users management</span>
-                </a>
-                <a class="admin-nav-link{{ request()->routeIs('admin.products') ? ' active' : '' }}" href="{{ route('admin.products') }}"{{ request()->routeIs('admin.products') ? ' aria-current=page' : '' }}>
-                    <i class="bi bi-box-seam" aria-hidden="true"></i><span>Products management</span>
-                </a>
-                <a class="admin-nav-link{{ request()->routeIs('admin.orders') ? ' active' : '' }}" href="{{ route('admin.orders') }}"{{ request()->routeIs('admin.orders') ? ' aria-current=page' : '' }}>
-                    <i class="bi bi-receipt" aria-hidden="true"></i><span>Orders</span>
-                </a>
-                <a class="admin-nav-link{{ request()->routeIs('admin.stocks') ? ' active' : '' }}" href="{{ route('admin.stocks') }}"{{ request()->routeIs('admin.stocks') ? ' aria-current=page' : '' }}>
-                    <i class="bi bi-boxes" aria-hidden="true"></i><span>Stocks</span>
-                </a>
-                <a class="admin-nav-link{{ request()->routeIs('admin.website') ? ' active' : '' }}" href="{{ route('admin.website') }}"{{ request()->routeIs('admin.website') ? ' aria-current=page' : '' }}>
-                    <i class="bi bi-window" aria-hidden="true"></i><span>Website management</span>
-                </a>
+                @if (auth()->user()->hasPermission(\App\Models\User::PERMISSION_ADMIN_DASHBOARD))
+                    <a class="admin-nav-link{{ request()->routeIs('admin.dashboard') ? ' active' : '' }}" href="{{ route('admin.dashboard') }}"{{ request()->routeIs('admin.dashboard') ? ' aria-current=page' : '' }}>
+                        <i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Dashboard</span>
+                    </a>
+                @endif
+                @if (auth()->user()->hasPermission(\App\Models\User::PERMISSION_USERS_VIEW))
+                    <a class="admin-nav-link{{ request()->routeIs('admin.users*') ? ' active' : '' }}" href="{{ route('admin.users') }}"{{ request()->routeIs('admin.users*') ? ' aria-current=page' : '' }}>
+                        <i class="bi bi-people" aria-hidden="true"></i><span>Users management</span>
+                    </a>
+                @endif
+                @if (auth()->user()->hasPermission(\App\Models\User::PERMISSION_MANAGE_ROLES))
+                    <a class="admin-nav-link{{ request()->routeIs('admin.roles*') ? ' active' : '' }}" href="{{ route('admin.roles') }}"{{ request()->routeIs('admin.roles*') ? ' aria-current=page' : '' }}>
+                        <i class="bi bi-diagram-3" aria-hidden="true"></i><span>Roles</span>
+                    </a>
+                @endif
+                @if (auth()->user()->hasPermission(\App\Models\User::PERMISSION_MANAGE_PERMISSIONS))
+                    <a class="admin-nav-link{{ request()->routeIs('admin.permissions*') ? ' active' : '' }}" href="{{ route('admin.permissions') }}"{{ request()->routeIs('admin.permissions*') ? ' aria-current=page' : '' }}>
+                        <i class="bi bi-key" aria-hidden="true"></i><span>Permissions</span>
+                    </a>
+                @endif
+                @if (auth()->user()->hasPermission('products.manage'))
+                    <a class="admin-nav-link{{ request()->routeIs('admin.products') ? ' active' : '' }}" href="{{ route('admin.products') }}"{{ request()->routeIs('admin.products') ? ' aria-current=page' : '' }}>
+                        <i class="bi bi-box-seam" aria-hidden="true"></i><span>Products management</span>
+                    </a>
+                @endif
+                @if (auth()->user()->hasPermission('orders.manage'))
+                    <a class="admin-nav-link{{ request()->routeIs('admin.orders') ? ' active' : '' }}" href="{{ route('admin.orders') }}"{{ request()->routeIs('admin.orders') ? ' aria-current=page' : '' }}>
+                        <i class="bi bi-receipt" aria-hidden="true"></i><span>Orders</span>
+                    </a>
+                @endif
+                @if (auth()->user()->hasPermission('stocks.manage'))
+                    <a class="admin-nav-link{{ request()->routeIs('admin.stocks') ? ' active' : '' }}" href="{{ route('admin.stocks') }}"{{ request()->routeIs('admin.stocks') ? ' aria-current=page' : '' }}>
+                        <i class="bi bi-boxes" aria-hidden="true"></i><span>Stocks</span>
+                    </a>
+                @endif
+                @if (auth()->user()->hasPermission('website.manage'))
+                    <a class="admin-nav-link{{ request()->routeIs('admin.website') ? ' active' : '' }}" href="{{ route('admin.website') }}"{{ request()->routeIs('admin.website') ? ' aria-current=page' : '' }}>
+                        <i class="bi bi-window" aria-hidden="true"></i><span>Website management</span>
+                    </a>
+                @endif
             </nav>
 
             <div class="admin-sidebar-bottom">
@@ -47,8 +69,12 @@
                 </a>
                 <div class="admin-profile">
                     <span class="admin-avatar"><i class="bi bi-person" aria-hidden="true"></i></span>
-                    <span><strong>Admin preview</strong><small>UI prototype</small></span>
+                    <span><strong>{{ auth()->user()->name }}</strong><small>{{ auth()->user()->roleLabel() }}</small></span>
                 </div>
+                <form method="post" action="{{ route('logout.submit') }}">
+                    @csrf
+                    <button class="admin-view-site admin-logout" type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>Sign out</span></button>
+                </form>
             </div>
         </aside>
 
@@ -68,7 +94,7 @@
             <main class="admin-main">
                 <div class="admin-preview-notice" role="note">
                     <i class="bi bi-info-circle" aria-hidden="true"></i>
-                    <span><strong>Preview only.</strong> Admin access control and data-changing actions are not connected yet.</span>
+                    <span><strong>Restricted workspace.</strong> Access is limited to authenticated admins and superadmins.</span>
                 </div>
 
                 <div class="admin-page-heading">
