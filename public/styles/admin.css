@@ -919,6 +919,163 @@ a:focus-visible {
     line-height: 1.5;
 }
 
+.admin-log-panel {
+    margin-top: 18px;
+}
+
+.admin-log-heading {
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.admin-log-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 8px;
+}
+
+.admin-log-picker label {
+    width: 100%;
+    color: var(--admin-muted);
+    font-size: .68rem;
+    font-weight: 700;
+}
+
+.admin-log-picker select {
+    min-width: 230px;
+    min-height: 40px;
+    padding: 0 11px;
+    border: 1px solid var(--admin-line);
+    border-radius: 7px;
+    color: var(--admin-ink);
+    background: var(--admin-white);
+    font: inherit;
+    font-size: .74rem;
+}
+
+.admin-log-stat-file {
+    display: block;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-log-note {
+    margin: -4px 0 16px;
+}
+
+.admin-log-list {
+    display: grid;
+    gap: 10px;
+}
+
+.admin-log-entry {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #eee8e1;
+    border-left: 3px solid #bca88f;
+    border-radius: 8px;
+    background: #fffefa;
+}
+
+.admin-log-entry.log-entry-error,
+.admin-log-entry.log-entry-critical,
+.admin-log-entry.log-entry-emergency,
+.admin-log-entry.log-entry-alert {
+    border-left-color: #b94a3b;
+}
+
+.admin-log-entry.log-entry-warning {
+    border-left-color: #c58a2a;
+}
+
+.admin-log-entry-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 11px;
+    margin-bottom: 10px;
+    color: var(--admin-muted);
+    font-size: .68rem;
+}
+
+.admin-log-level {
+    padding: 4px 7px;
+    border-radius: 999px;
+    color: #675747;
+    background: #f0ebe4;
+    font-size: .59rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+
+.admin-log-level.log-level-error,
+.admin-log-level.log-level-critical,
+.admin-log-level.log-level-emergency,
+.admin-log-level.log-level-alert {
+    color: #8d3026;
+    background: #f8e6e2;
+}
+
+.admin-log-level.log-level-warning {
+    color: #805711;
+    background: #fbf0d7;
+}
+
+.admin-log-channel {
+    margin-left: auto;
+    font-weight: 650;
+}
+
+.admin-log-entry pre {
+    max-height: 360px;
+    margin: 0;
+    overflow: auto;
+    color: #544a43;
+    font-family: var(--admin-sans);
+    font-size: .72rem;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.admin-log-empty {
+    padding: 52px 20px;
+    text-align: center;
+}
+
+.admin-log-empty strong,
+.admin-log-empty small {
+    display: block;
+}
+
+.admin-log-empty strong {
+    color: var(--admin-ink);
+    font-size: .86rem;
+}
+
+.admin-log-empty small {
+    margin-top: 7px;
+    color: var(--admin-muted);
+    font-size: .72rem;
+}
+
+.admin-log-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    color: var(--admin-muted);
+    font-size: .72rem;
+}
+
+.admin-log-pagination .admin-button {
+    min-height: 38px;
+}
+
 .admin-table-footnote i {
     color: #ae7b3b;
 }

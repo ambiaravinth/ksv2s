@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Admin\LogController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
@@ -105,6 +106,10 @@ Route::prefix('admin')
         Route::delete('/permissions/{permission}', [PermissionController::class, 'destroy'])
             ->middleware('permission:'.User::PERMISSION_MANAGE_PERMISSIONS)
             ->name('permissions.destroy');
+
+        Route::get('/logs', [LogController::class, 'index'])
+            ->middleware('superadmin')
+            ->name('logs');
 
         Route::get('/products', function () {
             return view('admin.products');

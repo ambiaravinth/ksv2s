@@ -40,6 +40,11 @@
                         <i class="bi bi-key" aria-hidden="true"></i><span>Permissions</span>
                     </a>
                 @endif
+                @if (auth()->user()->role === \App\Models\User::ROLE_SUPERADMIN)
+                    <a class="admin-nav-link{{ request()->routeIs('admin.logs') ? ' active' : '' }}" href="{{ route('admin.logs') }}"{{ request()->routeIs('admin.logs') ? ' aria-current=page' : '' }}>
+                        <i class="bi bi-journal-text" aria-hidden="true"></i><span>Logs</span>
+                    </a>
+                @endif
                 @if (auth()->user()->hasPermission('products.manage'))
                     <a class="admin-nav-link{{ request()->routeIs('admin.products') ? ' active' : '' }}" href="{{ route('admin.products') }}"{{ request()->routeIs('admin.products') ? ' aria-current=page' : '' }}>
                         <i class="bi bi-box-seam" aria-hidden="true"></i><span>Products management</span>
