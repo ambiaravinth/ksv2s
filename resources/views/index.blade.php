@@ -41,10 +41,7 @@
                 <a class="nav-link" href="#story">Our story</a>
             </nav>
 
-            <button class="sign-in-link" type="button" data-auth-open="login" aria-haspopup="dialog">
-                <i class="bi bi-person" aria-hidden="true"></i>
-                <span>Sign in</span>
-            </button>
+            @include('partials.auth-session-action')
 
             <details class="mobile-navigation">
                 <summary aria-label="Open navigation menu"><i class="bi bi-list" aria-hidden="true"></i></summary>
@@ -58,7 +55,9 @@
         </div>
     </header>
 
-    @include('partials.auth-dialog')
+    @guest
+        @include('partials.auth-dialog')
+    @endguest
 
     <main>
         <section class="hero" id="home" aria-labelledby="hero-title">

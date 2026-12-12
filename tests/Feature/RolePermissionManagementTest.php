@@ -209,12 +209,15 @@ class RolePermissionManagementTest extends TestCase
             ->assertRedirect(route('admin.users'));
         $this->assertFalse($user->fresh()->is_active);
 
+        $this->post(route('logout.submit'))->assertRedirect(route('home'));
+
         $this->post(route('login.submit'), [
             'email' => 'updated@example.com',
             'password' => 'new-secret-password',
         ])->assertSessionHasErrors('email');
 
-        $this->patch(route('admin.users.activate', $user))
+        $this->actingAs($admin)
+            ->patch(route('admin.users.activate', $user))
             ->assertRedirect(route('admin.users'));
         $this->assertTrue($user->fresh()->is_active);
     }

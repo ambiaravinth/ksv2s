@@ -1,0 +1,77 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class AuthSessionTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_normal_user_sign_in_always_redirects_to_home_and_cannot_open_admin_pages(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'normal@example.com',
+            'password' => 'secret-password',
+            'role' => User::ROLE_NORMAL,
+        ]);
+
+        $this->get(route('admin.dashboard'))->assertRedirect(route('login'));
+
+        $this->post(route('login.submit'), [
+            'email' => $user->email,
+            'password' => 'secret-password',
+        ])->assertRedirect(route('home'));
+
+        $this->assertAuthenticatedAs($user);
+        $this->get(route('admin.dashboard'))->assertForbidden();
+    }
+
+    public function test_public_header_shows_sign_in_only_to_guests(): void
+    {
+        $user = User::factory()->create(['role' => User::ROLE_NORMAL]);
+
+        $this->get(route('home'))
+            ->assertSee('Sign in')
+            ->assertSee('data-auth-open="login"', false);
+        $this->get(route('products'))
+            ->assertSee('Sign in')
+            ->assertSee('data-auth-open="login"', false);
+
+        $this->actingAs($user)->get(route('home'))
+            ->assertSee('Sign out')
+            ->assertDontSee('data-auth-open="login"', false)
+            ->assertDontSee('id="auth-dialog"', false);
+        $this->get(route('products'))
+            ->assertSee('Sign out')
+            ->assertDontSee('data-auth-open="login"', false)
+            ->assertDontSee('id="auth-dialog"', false);
+    }
+
+    public function test_logout_invalidates_the_session_and_restores_the_sign_in_button(): void
+    {
+        $user = User::factory()->create(['role' => User::ROLE_NORMAL]);
+
+        $this->actingAs($user)
+            ->post(route('logout.submit'))
+            ->assertRedirect(route('home'));
+
+        $this->assertGuest();
+        $this->get(route('home'))
+            ->assertSee('Sign in')
+            ->assertSee('data-auth-open="login"', false);
+    }
+
+    public function test_authenticated_users_are_redirected_away_from_login_and_registration_pages(): void
+    {
+        $user = User::factory()->create(['role' => User::ROLE_NORMAL]);
+
+        $this->actingAs($user)
+            ->get(route('login'))
+            ->assertRedirect(route('home'));
+        $this->get(route('register'))
+            ->assertRedirect(route('home'));
+    }
+}

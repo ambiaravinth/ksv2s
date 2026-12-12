@@ -36,8 +36,15 @@ class AuthController extends Controller
         }
 
         $request->session()->regenerate();
+        $request->session()->forget('url.intended');
 
-        return redirect()->intended(route('home'))->with('status', 'You are signed in.');
+        $user = Auth::user();
+
+        if ($user instanceof User && $user->hasPermission(User::PERMISSION_ADMIN_DASHBOARD)) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        return redirect()->route('home');
     }
 
     public function register(Request $request): RedirectResponse
@@ -76,8 +83,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()
-            ->route('home', ['auth' => 'login'])
-            ->with('status', 'You are signed out.');
+        return redirect()->route('home');
     }
 }

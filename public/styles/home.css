@@ -161,6 +161,12 @@ a {
     transition: color .2s ease, background .2s ease, border-color .2s ease;
 }
 
+.header-auth-form {
+    display: flex;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
 .sign-in-link:hover {
     border-color: var(--spice);
     color: white;
@@ -848,6 +854,14 @@ summary:focus-visible {
 
     .sign-in-link {
         margin-left: auto;
+    }
+
+    .header-auth-form {
+        margin-left: auto;
+    }
+
+    .header-auth-form .sign-in-link {
+        margin-left: 0;
     }
 
     .mobile-navigation {

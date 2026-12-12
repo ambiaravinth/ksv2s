@@ -15,23 +15,35 @@ Route::get('/', function () {
 
 
 Route::get('/login', function () {
+    if (auth()->check()) {
+        return redirect()->route('home');
+    }
+
     return redirect()->route('home', ['auth' => 'login']);
 })->name('login');
 
 Route::get('/register', function () {
+    if (auth()->check()) {
+        return redirect()->route('home');
+    }
+
     return redirect()->route('home', ['auth' => 'register']);
 })->name('register');
 
-Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
+Route::post('/register', [AuthController::class, 'register'])
+    ->middleware('guest')
+    ->name('register.submit');
 
 Route::get('/email/verify/{id}/{hash}', EmailVerificationController::class)
     ->middleware(['signed', 'throttle:6,1'])
     ->name('verification.verify');
 
 Route::post('/login', [AuthController::class, 'login'])
-    ->middleware('throttle:6,1')
+    ->middleware(['guest', 'throttle:6,1'])
     ->name('login.submit');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout.submit');
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout.submit');
 
 
 Route::get('/products', function () {
