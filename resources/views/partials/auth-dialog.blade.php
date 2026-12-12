@@ -29,9 +29,12 @@
                 <button class="auth-mode-button is-active" type="button" data-auth-mode="login" aria-pressed="true">Sign in</button>
                 <button class="auth-mode-button" type="button" data-auth-mode="register" aria-pressed="false">Create account</button>
             </div>
+            <p class="auth-purchase-note" id="auth-purchase-note" role="status" aria-live="polite" hidden></p>
 
             <form class="auth-form" id="login-form" method="post" action="{{ route('login.submit') }}">
                 @csrf
+                <input type="hidden" name="purchase_intent" id="auth-purchase-intent" value="{{ old('purchase_intent') }}">
+                <input type="hidden" name="purchase_product_id" id="auth-purchase-product-id" value="{{ old('purchase_product_id') }}">
                 <label for="auth-login-email">Email address</label>
                 <div class="auth-input-wrap">
                     <i class="bi bi-envelope" aria-hidden="true"></i>

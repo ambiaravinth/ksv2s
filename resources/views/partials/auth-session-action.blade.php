@@ -1,5 +1,15 @@
 @if (auth()->check())
     <div class="header-auth-actions">
+        @if (auth()->user()->role === \App\Models\User::ROLE_NORMAL)
+            @php($cartCount = auth()->user()->cartItems()->sum('quantity'))
+            <a class="sign-in-link cart-header-link" href="{{ route('cart.index') }}" aria-label="View cart, {{ $cartCount }} {{ $cartCount === 1 ? 'item' : 'items' }}">
+                <i class="bi bi-bag" aria-hidden="true"></i>
+                <span>Cart</span>
+                @if ($cartCount > 0)
+                    <span class="cart-count" aria-hidden="true">{{ $cartCount > 99 ? '99+' : $cartCount }}</span>
+                @endif
+            </a>
+        @endif
         <a class="sign-in-link" href="{{ route('profile.edit') }}">
             <i class="bi bi-person-vcard" aria-hidden="true"></i>
             <span>Profile</span>

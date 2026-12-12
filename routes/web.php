@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\WebsiteController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Product;
@@ -95,6 +96,11 @@ Route::get('/products', function () {
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+    Route::post('/cart/items/{product}', [CartController::class, 'store'])->name('cart.items.store');
+    Route::patch('/cart/items/{product}', [CartController::class, 'update'])->name('cart.items.update');
+    Route::delete('/cart/items/{product}', [CartController::class, 'destroy'])->name('cart.items.destroy');
+    Route::get('/place-order/{product}', [CartController::class, 'placeOrder'])->name('cart.place-order');
 });
 
 Route::prefix('admin')

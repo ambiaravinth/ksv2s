@@ -108,6 +108,7 @@
                             <h3>{{ $product->name }}</h3>
                             <p class="home-latest-variant">Category: {{ $product->color }} <span aria-hidden="true">·</span> {{ $product->pack_size }}</p>
                             <strong class="home-latest-price">₹{{ number_format((float) $product->price, 2) }}</strong>
+                            @include('partials.product-purchase-actions', ['product' => $product])
                         </div>
                     </article>
                 @empty

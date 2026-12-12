@@ -150,6 +150,7 @@
                                         <strong>₹{{ number_format((float) $product->price, 2) }}</strong>
                                         <span>Price per pack</span>
                                     </div>
+                                    @include('partials.product-purchase-actions', ['product' => $product])
                                 </div>
                             </article>
                         @endforeach

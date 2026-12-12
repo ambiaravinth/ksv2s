@@ -6,6 +6,9 @@ if (authDialog) {
     const loginForm = document.getElementById('login-form');
     const registerForm = document.getElementById('register-form');
     const authTitle = document.getElementById('auth-title');
+    const purchaseIntentInput = document.getElementById('auth-purchase-intent');
+    const purchaseProductIdInput = document.getElementById('auth-purchase-product-id');
+    const purchaseNote = document.getElementById('auth-purchase-note');
 
     function setAuthMode(mode) {
         const isRegister = mode === 'register';
@@ -20,10 +23,30 @@ if (authDialog) {
         });
         document.getElementById('login-message').textContent = '';
         document.getElementById('register-message').textContent = '';
+
+        if (purchaseIntentInput.value === 'add_to_cart') {
+            purchaseNote.textContent = isRegister
+                ? 'After creating and verifying your account, sign in and return to add this product to your cart.'
+                : 'Please sign in first to add this product to your cart.';
+            purchaseNote.hidden = false;
+        } else if (purchaseIntentInput.value === 'buy_now') {
+            purchaseNote.textContent = isRegister
+                ? 'After creating and verifying your account, sign in and choose Buy now again to continue.'
+                : 'Please sign in first to continue to the order page.';
+            purchaseNote.hidden = false;
+        } else {
+            purchaseNote.textContent = '';
+            purchaseNote.hidden = true;
+        }
     }
 
     document.querySelectorAll('[data-auth-open]').forEach((button) => {
         button.addEventListener('click', () => {
+            if (button.dataset.purchaseIntent) {
+                purchaseIntentInput.value = button.dataset.purchaseIntent;
+                purchaseProductIdInput.value = button.dataset.productId || '';
+            }
+
             setAuthMode(button.dataset.authOpen);
             authDialog.showModal();
         });

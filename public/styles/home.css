@@ -179,6 +179,27 @@ a {
     margin: 0;
 }
 
+.cart-header-link {
+    position: relative;
+}
+
+.cart-header-link .cart-count {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    display: grid;
+    width: 18px;
+    height: 18px;
+    place-items: center;
+    border: 2px solid #fffdf8;
+    border-radius: 50%;
+    color: white;
+    background: var(--spice);
+    font-size: .58rem;
+    font-weight: 750;
+    line-height: 1;
+}
+
 .sign-in-link:hover {
     border-color: var(--spice);
     color: white;
@@ -603,6 +624,63 @@ a {
 .home-latest-price {
     color: var(--spice-dark);
     font-size: .94rem;
+}
+
+.product-purchase-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.product-cart-form {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    margin: 0;
+}
+
+.product-action-button {
+    display: inline-flex;
+    min-width: 0;
+    min-height: 41px;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 10px;
+    border: 1px solid var(--spice);
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: .7rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.product-cart-button {
+    color: var(--spice);
+    background: white;
+    cursor: pointer;
+}
+
+.product-buy-button {
+    color: white;
+    background: var(--spice);
+}
+
+.product-cart-button:hover,
+.product-buy-button:hover {
+    transform: translateY(-1px);
+    color: white;
+    background: var(--spice-dark);
+    border-color: var(--spice-dark);
+}
+
+.product-action-button:focus-visible {
+    outline: 3px solid #cf9145;
+    outline-offset: 3px;
 }
 
 .home-latest-empty {
@@ -1219,6 +1297,14 @@ summary:focus-visible {
         white-space: nowrap;
     }
 
+    .sign-in-link .cart-count {
+        width: 18px;
+        height: 18px;
+        overflow: visible;
+        clip: auto;
+        color: white;
+    }
+
     .mobile-navigation summary {
         width: 41px;
         height: 41px;
@@ -1670,6 +1756,17 @@ summary:focus-visible {
     padding: 4px;
     border-radius: 10px;
     background: #f4eee7;
+}
+
+.auth-purchase-note:not([hidden]) {
+    margin: -8px 0 16px;
+    padding: 10px 12px;
+    border: 1px solid #e8d7be;
+    border-radius: 8px;
+    color: #70512e;
+    background: #fff8eb;
+    font-size: .73rem;
+    line-height: 1.5;
 }
 
 .auth-mode-button {
