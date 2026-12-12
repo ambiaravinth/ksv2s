@@ -2,9 +2,26 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\AuthController;
+
 Route::get('/', function () {
     return view('index');
 })->name('home');
+
+
+Route::get('/login', function () {
+    return redirect()->route('home', ['auth' => 'login']);
+})->name('login');
+
+Route::get('/register', function () {
+    return redirect()->route('home', ['auth' => 'register']);
+})->name('register');
+
+Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
+
+Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout.submit');
+
 
 Route::get('/products', function () {
     return view('products');
@@ -35,11 +52,3 @@ Route::prefix('admin')->name('admin.')->group(function () {
         return view('admin.website');
     })->name('website');
 });
-
-Route::get('/login', function () {
-    return redirect()->route('home', ['auth' => 'login']);
-})->name('login');
-
-Route::get('/register', function () {
-    return redirect()->route('home', ['auth' => 'register']);
-})->name('register');

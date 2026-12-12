@@ -30,6 +30,13 @@
                 <button class="auth-mode-button" type="button" data-auth-mode="register" aria-pressed="false">Create account</button>
             </div>
 
+            @if ($errors->any())
+                <p class="auth-message" role="alert">{{ $errors->first() }}</p>
+            @endif
+            @if (session('status'))
+                <p class="auth-message" role="status">{{ session('status') }}</p>
+            @endif
+
             <form class="auth-form" id="login-form">
                 <label for="auth-login-email">Email address</label>
                 <div class="auth-input-wrap">
@@ -53,17 +60,12 @@
                 <p class="auth-prompt">New here? <button type="button" data-auth-mode="register">Create an account</button></p>
             </form>
 
-            <form class="auth-form" id="register-form" hidden>
-                <label for="auth-register-name">Your name</label>
-                <div class="auth-input-wrap">
-                    <i class="bi bi-person" aria-hidden="true"></i>
-                    <input id="auth-register-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
-                </div>
-
+            <form class="auth-form" id="register-form" method="post" action="{{ route('register.submit') }}" hidden>
+                @csrf
                 <label for="auth-register-email">Email address</label>
                 <div class="auth-input-wrap">
                     <i class="bi bi-envelope" aria-hidden="true"></i>
-                    <input id="auth-register-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                    <input id="auth-register-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" value="{{ old('email') }}" required>
                 </div>
 
                 <label for="auth-register-password">Password</label>
@@ -72,7 +74,14 @@
                     <input id="auth-register-password" name="password" type="password" autocomplete="new-password" placeholder="Create a password" required>
                 </div>
 
+                <label for="auth-register-password-confirmation">Confirm Password</label>
+                <div class="auth-input-wrap">
+                    <i class="bi bi-lock" aria-hidden="true"></i>
+                    <input id="auth-register-password-confirmation" name="password_confirmation" type="password" autocomplete="new-password" placeholder="Confirm your password" required>
+                </div>
+
                 <button class="auth-submit" type="submit">Create account <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+
                 <p class="auth-message" id="register-message" role="status" aria-live="polite"></p>
                 <p class="auth-prompt">Already have an account? <button type="button" data-auth-mode="login">Sign in</button></p>
             </form>

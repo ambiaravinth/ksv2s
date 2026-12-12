@@ -51,15 +51,15 @@ if (authDialog) {
         authDialog.showModal();
     }
 
-    loginForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        document.getElementById('login-message').textContent =
-            'Sign-in is not connected yet. Your details have not been sent.';
-    });
+    // loginForm.addEventListener('submit', (event) => {
+    //     event.preventDefault();
+    //     document.getElementById('login-message').textContent =
+    //         'Sign-in is not connected yet. Your details have not been sent.';
+    // });
 
-    registerForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        document.getElementById('register-message').textContent =
-            'Registration is not connected yet. Your details have not been sent.';
-    });
+    // registerForm.addEventListener('submit', (event) => {
+    //     event.preventDefault();
+    //     document.getElementById('register-message').textContent =
+    //         'Registration is not connected yet. Your details have not been sent.';
+    // });
 }
