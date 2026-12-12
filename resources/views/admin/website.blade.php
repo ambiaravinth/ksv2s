@@ -44,6 +44,20 @@
                         <small class="admin-field-error">{{ $errors->getBag('siteSettings')->first('tagline') }}</small>
                     @endif
                 </label>
+                <label class="admin-user-field">
+                    <span>Store mobile number (with country code)</span>
+                    <input name="store_mobile" type="tel" value="{{ old('store_mobile', $settings->store_mobile) }}" maxlength="16" autocomplete="tel" placeholder="+919876543210">
+                    @if ($errors->getBag('siteSettings')->has('store_mobile'))
+                        <small class="admin-field-error">{{ $errors->getBag('siteSettings')->first('store_mobile') }}</small>
+                    @endif
+                </label>
+                <label class="admin-user-field">
+                    <span>Store address</span>
+                    <textarea name="store_address" rows="3" maxlength="1000">{{ old('store_address', $settings->store_address) }}</textarea>
+                    @if ($errors->getBag('siteSettings')->has('store_address'))
+                        <small class="admin-field-error">{{ $errors->getBag('siteSettings')->first('store_address') }}</small>
+                    @endif
+                </label>
                 <div class="website-settings-actions">
                     <button class="admin-button" type="submit"><i class="bi bi-check2" aria-hidden="true"></i> Save website settings</button>
                 </div>
@@ -170,7 +184,7 @@
         <div class="admin-panel-heading">
             <div>
                 <h2 id="website-social-heading">Social media links</h2>
-                <p>Add the profile and contact links to show in the public footer. Leave a field empty to hide its icon.</p>
+                <p>Add the profile links for the public footer. The email address also appears in the footer contact section.</p>
             </div>
         </div>
 

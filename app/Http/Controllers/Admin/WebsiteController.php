@@ -33,6 +33,8 @@ class WebsiteController extends Controller
             'identity' => [
                 'store_name' => ['required', 'string', 'max:150'],
                 'tagline' => ['required', 'string', 'max:255'],
+                'store_mobile' => ['nullable', 'string', 'max:16', 'regex:/^\+[1-9]\d{6,14}$/'],
+                'store_address' => ['nullable', 'string', 'max:1000'],
             ],
             'announcement' => [
                 'announcement' => ['required', 'string', 'max:255'],
@@ -77,6 +79,8 @@ class WebsiteController extends Controller
             'hero_title',
             'hero_highlight',
             'hero_description',
+            'store_mobile',
+            'store_address',
         ])));
 
         if ($section === 'imagery') {

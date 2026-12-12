@@ -168,6 +168,7 @@
                 <span class="brand-name">{{ $siteSettings->store_name }}</span>
             </a>
             <p>{{ $siteSettings->tagline }}</p>
+            @include('partials.store-contact')
             @include('partials.social-links')
             <div class="footer-bottom">
                 <span>© {{ date('Y') }} {{ $siteSettings->store_name }}</span>

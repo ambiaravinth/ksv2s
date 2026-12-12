@@ -33,6 +33,8 @@ class WebsiteManagementTest extends TestCase
                 'section' => 'identity',
                 'store_name' => 'Spice Garden',
                 'tagline' => 'Fresh flavours for every home.',
+                'store_mobile' => '+919876543210',
+                'store_address' => '12 Market Road, Chennai',
             ])
             ->assertRedirect(route('admin.website'))
             ->assertSessionHas('siteSettingsStatus');
@@ -67,6 +69,8 @@ class WebsiteManagementTest extends TestCase
 
         $settings = SiteSetting::query()->firstOrFail();
         $this->assertSame('Spice Garden', $settings->store_name);
+        $this->assertSame('+919876543210', $settings->store_mobile);
+        $this->assertSame('12 Market Road, Chennai', $settings->store_address);
         $this->assertSame('New season, new flavours!', $settings->announcement);
         $this->assertSame('Taste the difference.', $settings->hero_title);
         Storage::disk('public')->assertExists($settings->logo_path);
@@ -81,13 +85,18 @@ class WebsiteManagementTest extends TestCase
             ->assertSee('Made for sharing.')
             ->assertSee('Discover small-batch favourites from our kitchen.')
             ->assertSee($settings->logoUrl(), false)
-            ->assertSee($settings->heroImageUrl(), false);
+            ->assertSee($settings->heroImageUrl(), false)
+            ->assertSee('Contact')
+            ->assertSee('href="tel:+919876543210"', false)
+            ->assertSee('12 Market Road, Chennai');
 
         $this->get(route('products'))
             ->assertOk()
             ->assertSee('Spice Garden')
             ->assertSee('New season, new flavours!')
-            ->assertSee($settings->logoUrl(), false);
+            ->assertSee($settings->logoUrl(), false)
+            ->assertSee('href="tel:+919876543210"', false)
+            ->assertSee('12 Market Road, Chennai');
 
         $this->get(route('profile.edit'))
             ->assertOk()
@@ -139,6 +148,17 @@ class WebsiteManagementTest extends TestCase
             ])
             ->assertRedirect(route('admin.website'))
             ->assertSessionHasErrors(['store_name'], null, 'siteSettings');
+
+        $this->actingAs($admin)
+            ->from(route('admin.website'))
+            ->put(route('admin.website.settings'), [
+                'section' => 'identity',
+                'store_name' => 'Spice Garden',
+                'tagline' => 'Fresh flavours.',
+                'store_mobile' => '12345',
+            ])
+            ->assertRedirect(route('admin.website'))
+            ->assertSessionHasErrors(['store_mobile'], null, 'siteSettings');
 
         $this->assertSame(
             "Kavin's V2 Samayal",

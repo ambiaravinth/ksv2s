@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $id
  * @property string $store_name
  * @property string $tagline
+ * @property string|null $store_mobile
+ * @property string|null $store_address
  * @property string $announcement
  * @property string $hero_eyebrow
  * @property string $hero_title
@@ -21,6 +23,8 @@ class SiteSetting extends Model
     protected $fillable = [
         'store_name',
         'tagline',
+        'store_mobile',
+        'store_address',
         'announcement',
         'hero_eyebrow',
         'hero_title',

@@ -45,6 +45,9 @@ class WebsiteSocialLinksTest extends TestCase
             ->assertSee('href="https://www.instagram.com/kavins"', false)
             ->assertSee('aria-label="Instagram"', false)
             ->assertSee('href="mailto:hello@example.com"', false)
+            ->assertSee('Contact')
+            ->assertSee('<small>Email</small>', false)
+            ->assertSee('<strong>hello@example.com</strong>', false)
             ->assertSee('bi-tiktok')
             ->assertDontSee('bi-facebook')
             ->assertDontSee('bi-threads');
