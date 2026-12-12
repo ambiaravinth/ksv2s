@@ -2,13 +2,13 @@
     <div class="auth-dialog-shell">
         <aside class="auth-visual" aria-hidden="true">
             <span class="auth-visual-brand">
-                <img src="{{ asset('styles/images/logo-tr.png') }}" alt="">
-                <span>Kavin's <strong>V2 Samayal</strong></span>
+                <img src="{{ $siteSettings->logoUrl() }}" alt="">
+                <span>{{ $siteSettings->store_name }}</span>
             </span>
             <div class="auth-visual-copy">
-                <span><i class="bi bi-stars"></i> Homemade with love</span>
-                <p>A little spice.<br><em>A lot of tradition.</em></p>
-                <small>Bring the warmth of Tamil Nadu to your table.</small>
+                <span><i class="bi bi-stars"></i> {{ $siteSettings->tagline }}</span>
+                <p>{{ $siteSettings->hero_title }}<br><em>{{ $siteSettings->hero_highlight }}</em></p>
+                <small>{{ $siteSettings->hero_description }}</small>
             </div>
             <span class="auth-visual-note"><i class="bi bi-heart-fill"></i> Traditional goodness, made fresh</span>
         </aside>

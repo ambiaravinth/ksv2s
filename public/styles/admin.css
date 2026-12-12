@@ -1193,6 +1193,41 @@ a:focus-visible {
     margin-top: 2px;
 }
 
+.website-settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.website-hero-image-preview {
+    display: block;
+    width: 100%;
+    max-height: 180px;
+    margin: 4px 0 12px;
+    border: 1px solid #eee8e1;
+    border-radius: 9px;
+    object-fit: cover;
+}
+
+.website-image-remove {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px;
+    color: var(--admin-muted);
+    font-size: .7rem;
+    cursor: pointer;
+}
+
+.website-image-remove input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--admin-spice);
+}
+
+
+
 .website-setting-card {
     display: flex;
     flex-direction: column;
@@ -1861,9 +1896,18 @@ a:focus-visible {
 
 @media (max-width: 640px) {
     .admin-user-form-grid,
+    .website-settings-grid,
     .website-social-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 12px;
+    }
+
+    .website-settings-actions {
+        justify-content: stretch;
+    }
+
+    .website-settings-actions .admin-button {
+        width: 100%;
     }
 }
 

@@ -4,24 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#321b12">
-    <meta name="description" content="Discover Kavin's V2 Samayal — traditional Tamil flavours, homemade with love.">
-    <title>Kavin's V2 Samayal | Homemade Tamil Flavours</title>
+    <meta name="description" content="{{ $siteSettings->tagline }}">
+    <title>{{ $siteSettings->store_name }} | {{ $siteSettings->tagline }}</title>
     <link rel="icon" href="{{ asset('styles/images/favicon_io/favicon.ico') }}">
-    <link rel="preload" as="image" href="{{ asset('styles/images/background/back001.png') }}">
+    <link rel="preload" as="image" href="{{ $siteSettings->heroImageUrl() }}">
     <link rel="stylesheet" href="{{ asset('styles/bootstrap/bootstrap-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('styles/fonts/Domine.css') }}">
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
 </head>
 <body>
     <div class="announcement">
-        <span><i class="bi bi-stars" aria-hidden="true"></i> A taste of tradition, made with love</span>
+    <span><i class="bi bi-stars" aria-hidden="true"></i> {{ $siteSettings->announcement }}</span>
     </div>
 
     <header class="site-header">
         <div class="header-inner">
-            <a class="brand" href="#home" aria-label="Kavin's V2 Samayal home">
-                <img src="{{ asset('styles/images/logo-tr.png') }}" alt="">
-                <span class="brand-name">Kavin's <strong>V2 Samayal</strong></span>
+            <a class="brand" href="#home" aria-label="{{ $siteSettings->store_name }} home">
+                <img src="{{ $siteSettings->logoUrl() }}" alt="">
+                <span class="brand-name">{{ $siteSettings->store_name }}</span>
             </a>
 
             <nav class="desktop-nav" aria-label="Main navigation">
@@ -50,12 +50,12 @@
     @endguest
 
     <main>
-        <section class="hero" id="home" aria-labelledby="hero-title">
+        <section class="hero" id="home" aria-labelledby="hero-title" style="--hero-background: url('{{ $siteSettings->heroImageUrl() }}')">
             <div class="hero-shade"></div>
             <div class="hero-inner">
-                <p class="eyebrow"><span></span> From our kitchen to yours</p>
-                <h1 id="hero-title">A little spice.<br><em>A lot of tradition.</em></h1>
-                <p class="hero-copy">Bringing you the authentic flavours of Tamil Nadu with homemade masalas, carefully crafted with love.</p>
+                <p class="eyebrow"><span></span> {{ $siteSettings->hero_eyebrow }}</p>
+                <h1 id="hero-title">{{ $siteSettings->hero_title }}<br><em>{{ $siteSettings->hero_highlight }}</em></h1>
+                <p class="hero-copy">{{ $siteSettings->hero_description }}</p>
                 <div class="hero-actions">
                     <a class="button button-primary" href="#featured">Discover our picks <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
                     <a class="text-link" href="#story">Our story <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
@@ -122,14 +122,14 @@
         <section class="story-section" id="story" aria-labelledby="story-title">
             <div class="story-inner section-wrap">
                 <div class="story-mark">
-                    <img src="{{ asset('styles/images/logo-tr.png') }}" alt="Kavin's V2 Samayal logo">
+                    <img src="{{ $siteSettings->logoUrl() }}" alt="{{ $siteSettings->store_name }} logo">
                     <span class="story-sparkle sparkle-one" aria-hidden="true">✦</span>
                     <span class="story-sparkle sparkle-two" aria-hidden="true">✦</span>
                 </div>
                 <div class="story-copy">
                     <p class="eyebrow">The taste of home</p>
                     <h2 id="story-title">Made with love.<br><em>Shared with joy.</em></h2>
-                    <p>At Kavin's V2 Samayal, every flavour brings us closer to home. Discover the warmth of Tamil tradition and the care that goes into every homemade masala.</p>
+                    <p>At {{ $siteSettings->store_name }}, every flavour brings us closer to home. Discover the warmth of Tamil tradition and the care that goes into every homemade masala.</p>
                     <a class="text-link" href="#home">Back to the top <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
                 </div>
             </div>
@@ -139,13 +139,13 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <a class="brand footer-brand" href="#home">
-                <img src="{{ asset('styles/images/logo-tr.png') }}" alt="">
-                <span class="brand-name">Kavin's <strong>V2 Samayal</strong></span>
+                <img src="{{ $siteSettings->logoUrl() }}" alt="">
+                <span class="brand-name">{{ $siteSettings->store_name }}</span>
             </a>
-            <p>Traditional flavours, homemade with love.</p>
+            <p>{{ $siteSettings->tagline }}</p>
             @include('partials.social-links')
             <div class="footer-bottom">
-                <span>© {{ date('Y') }} Kavin's V2 Samayal</span>
+                <span>© {{ date('Y') }} {{ $siteSettings->store_name }}</span>
                 <a href="#home">Back to top <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
             </div>
         </div>

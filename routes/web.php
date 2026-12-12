@@ -12,10 +12,12 @@ use App\Http\Controllers\Admin\WebsiteController;
 use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Product;
+use App\Models\SiteSetting;
 use App\Models\SocialLink;
 use App\Models\User;
 
 Route::get('/', function () {
+    $siteSettings = SiteSetting::query()->firstOrFail();
     $latestProducts = Product::query()
         ->where('is_active', true)
         ->orderByDesc('updated_at')
@@ -25,6 +27,7 @@ Route::get('/', function () {
 
     return view('index', [
         'latestProducts' => $latestProducts,
+        'siteSettings' => $siteSettings,
         'socialPlatforms' => SocialLink::PLATFORMS,
         'socialLinks' => SocialLink::query()
             ->whereNotNull('url')
@@ -68,6 +71,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 
 Route::get('/products', function () {
+    $siteSettings = SiteSetting::query()->firstOrFail();
     $products = Product::query()
         ->where('is_active', true)
         ->orderBy('sort_order')
@@ -78,6 +82,7 @@ Route::get('/products', function () {
         'products' => $products,
         'categories' => $products->pluck('color')->unique()->sort()->values(),
         'maximumPrice' => (float) $products->max('price'),
+        'siteSettings' => $siteSettings,
         'socialPlatforms' => SocialLink::PLATFORMS,
         'socialLinks' => SocialLink::query()
             ->whereNotNull('url')
@@ -186,6 +191,9 @@ Route::prefix('admin')
         Route::get('/website', [WebsiteController::class, 'index'])
             ->middleware('permission:website.manage')
             ->name('website');
+        Route::put('/website/settings', [WebsiteController::class, 'updateSettings'])
+            ->middleware('permission:website.manage')
+            ->name('website.settings');
         Route::put('/website/social-links', [WebsiteController::class, 'updateSocialLinks'])
             ->middleware('permission:website.manage')
             ->name('website.social-links');

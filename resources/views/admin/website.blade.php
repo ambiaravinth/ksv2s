@@ -1,7 +1,7 @@
 @extends('admin.layout')
 
 @section('title', 'Website management')
-@section('description', 'Review the public website identity and content areas.')
+@section('description', 'Update your storefront identity, homepage content, and imagery.')
 
 @section('page_actions')
     <a class="admin-button admin-button-light" href="{{ route('home') }}"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> View website</a>
@@ -11,48 +11,165 @@
     <section class="website-preview-card">
         <div class="website-preview-copy">
             <span class="website-preview-kicker"><i class="bi bi-globe2" aria-hidden="true"></i> Public storefront</span>
-            <h2>Your website is ready to welcome visitors.</h2>
-            <p>The homepage and product catalog are available. Manage the social links shown in the public footer below.</p>
+            <h2>{{ $settings->store_name }}</h2>
+            <p>{{ $settings->tagline }}</p>
             <a class="admin-button admin-button-light" href="{{ route('home') }}">Open public website <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
         </div>
-        <div class="website-preview-mark" aria-hidden="true"><img src="{{ asset('styles/images/logo-tr.png') }}" alt=""></div>
+        <div class="website-preview-mark" aria-hidden="true"><img src="{{ $settings->logoUrl() }}" alt=""></div>
     </section>
+
+    @if (session('siteSettingsStatus'))
+        <div class="admin-data-notice admin-data-notice-success" role="status">{{ session('siteSettingsStatus') }}</div>
+    @endif
+    @if ($errors->getBag('siteSettings')->any())
+        <div class="admin-data-notice admin-data-notice-error" role="alert">{{ $errors->getBag('siteSettings')->first() }}</div>
+    @endif
 
     <section class="website-settings-grid" aria-label="Website content settings">
         <article class="admin-panel website-setting-card">
-            <div class="website-setting-heading"><span class="setting-icon metric-spice"><i class="bi bi-shop" aria-hidden="true"></i></span><span class="admin-status status-neutral">Store identity</span></div>
-            <h3>Kavin's V2 Samayal</h3>
-            <p>Traditional flavours, homemade with love.</p>
-            <div class="website-setting-detail"><span>Brand name</span><strong>Kavin's V2 Samayal</strong></div>
-            <div class="website-setting-detail"><span>Store tagline</span><strong>Traditional flavours, homemade with love.</strong></div>
-            <button class="admin-inline-action" type="button" disabled><i class="bi bi-pencil" aria-hidden="true"></i> Editing not connected</button>
-        </article>
-
-        <article class="admin-panel website-setting-card">
-            <div class="website-setting-heading"><span class="setting-icon metric-gold"><i class="bi bi-megaphone" aria-hidden="true"></i></span><span class="admin-status status-live">Visible</span></div>
-            <h3>Announcement banner</h3>
-            <p>A short message displayed at the top of the storefront.</p>
-            <div class="website-setting-preview">A taste of tradition, made with love</div>
-            <button class="admin-inline-action" type="button" disabled><i class="bi bi-pencil" aria-hidden="true"></i> Editing not connected</button>
-        </article>
-
-        <article class="admin-panel website-setting-card">
-            <div class="website-setting-heading"><span class="setting-icon metric-green"><i class="bi bi-layout-text-window" aria-hidden="true"></i></span><span class="admin-status status-live">Published</span></div>
-            <h3>Homepage hero</h3>
-            <p>The opening message visitors see when they arrive.</p>
-            <div class="website-setting-preview website-hero-preview"><strong>A little spice.</strong><em>A lot of tradition.</em></div>
-            <button class="admin-inline-action" type="button" disabled><i class="bi bi-pencil" aria-hidden="true"></i> Editing not connected</button>
-        </article>
-
-        <article class="admin-panel website-setting-card">
-            <div class="website-setting-heading"><span class="setting-icon metric-ink"><i class="bi bi-images" aria-hidden="true"></i></span><span class="admin-status status-neutral">Store assets</span></div>
-            <h3>Brand and product imagery</h3>
-            <p>Logo and product pack images currently used across the storefront.</p>
-            <div class="website-asset-row">
-                <img class="website-logo-preview" src="{{ asset('styles/images/logo-tr.png') }}" alt="Store logo">
-                <span><strong>Store logo</strong><small>Product pack images: 5 variants</small></span>
+            <div class="website-setting-heading">
+                <span class="setting-icon metric-spice"><i class="bi bi-shop" aria-hidden="true"></i></span>
+                <span class="admin-status status-neutral">Store identity</span>
             </div>
-            <button class="admin-inline-action" type="button" disabled><i class="bi bi-pencil" aria-hidden="true"></i> Editing not connected</button>
+            <h3>Store identity</h3>
+            <p>Set the name and tagline shown across the public storefront.</p>
+            <form class="website-setting-form" method="post" action="{{ route('admin.website.settings') }}">
+                @csrf
+                @method('PUT')
+                <input type="hidden" name="section" value="identity">
+                <label class="admin-user-field">
+                    <span>Store name</span>
+                    <input name="store_name" type="text" value="{{ old('store_name', $settings->store_name) }}" maxlength="150" required>
+                    @if ($errors->getBag('siteSettings')->has('store_name'))
+                        <small class="admin-field-error">{{ $errors->getBag('siteSettings')->first('store_name') }}</small>
+                    @endif
+                </label>
+                <label class="admin-user-field">
+                    <span>Store tagline</span>
+                    <input name="tagline" type="text" value="{{ old('tagline', $settings->tagline) }}" maxlength="255" required>
+                    @if ($errors->getBag('siteSettings')->has('tagline'))
+                        <small class="admin-field-error">{{ $errors->getBag('siteSettings')->first('tagline') }}</small>
+                    @endif
+                </label>
+                <div class="website-settings-actions">
+                    <button class="admin-button" type="submit"><i class="bi bi-check2" aria-hidden="true"></i> Save website settings</button>
+                </div>
+            </form>
+        </article>
+
+        <article class="admin-panel website-setting-card">
+            <div class="website-setting-heading">
+                <span class="setting-icon metric-gold"><i class="bi bi-megaphone" aria-hidden="true"></i></span>
+                <span class="admin-status status-live">Storefront banner</span>
+            </div>
+            <h3>Announcement banner</h3>
+            <p>This short message appears at the top of the public pages.</p>
+            <form class="website-setting-form" method="post" action="{{ route('admin.website.settings') }}">
+                @csrf
+                @method('PUT')
+                <input type="hidden" name="section" value="announcement">
+                <label class="admin-user-field">
+                    <span>Announcement message</span>
+                    <input name="announcement" type="text" value="{{ old('announcement', $settings->announcement) }}" maxlength="255" required>
+                    @if ($errors->getBag('siteSettings')->has('announcement'))
+                        <small class="admin-field-error">{{ $errors->getBag('siteSettings')->first('announcement') }}</small>
+                    @endif
+                </label>
+                <div class="website-settings-actions">
+                    <button class="admin-button" type="submit"><i class="bi bi-check2" aria-hidden="true"></i> Save website settings</button>
+                </div>
+            </form>
+        </article>
+
+        <article class="admin-panel website-setting-card">
+            <div class="website-setting-heading">
+                <span class="setting-icon metric-green"><i class="bi bi-layout-text-window" aria-hidden="true"></i></span>
+                <span class="admin-status status-live">Homepage</span>
+            </div>
+            <h3>Homepage hero</h3>
+            <p>Update the opening message and background image visitors see first.</p>
+            <form class="website-setting-form" method="post" action="{{ route('admin.website.settings') }}" enctype="multipart/form-data">
+                @csrf
+                @method('PUT')
+                <input type="hidden" name="section" value="hero">
+                <label class="admin-user-field">
+                    <span>Eyebrow text</span>
+                    <input name="hero_eyebrow" type="text" value="{{ old('hero_eyebrow', $settings->hero_eyebrow) }}" maxlength="120" required>
+                    @if ($errors->getBag('siteSettings')->has('hero_eyebrow'))
+                        <small class="admin-field-error">{{ $errors->getBag('siteSettings')->first('hero_eyebrow') }}</small>
+                    @endif
+                </label>
+                <label class="admin-user-field">
+                    <span>Heading</span>
+                    <input name="hero_title" type="text" value="{{ old('hero_title', $settings->hero_title) }}" maxlength="120" required>
+                    @if ($errors->getBag('siteSettings')->has('hero_title'))
+                        <small class="admin-field-error">{{ $errors->getBag('siteSettings')->first('hero_title') }}</small>
+                    @endif
+                </label>
+                <label class="admin-user-field">
+                    <span>Highlighted heading</span>
+                    <input name="hero_highlight" type="text" value="{{ old('hero_highlight', $settings->hero_highlight) }}" maxlength="120" required>
+                    @if ($errors->getBag('siteSettings')->has('hero_highlight'))
+                        <small class="admin-field-error">{{ $errors->getBag('siteSettings')->first('hero_highlight') }}</small>
+                    @endif
+                </label>
+                <label class="admin-user-field">
+                    <span>Description</span>
+                    <textarea name="hero_description" rows="3" maxlength="2000" required>{{ old('hero_description', $settings->hero_description) }}</textarea>
+                    @if ($errors->getBag('siteSettings')->has('hero_description'))
+                        <small class="admin-field-error">{{ $errors->getBag('siteSettings')->first('hero_description') }}</small>
+                    @endif
+                </label>
+                <label class="admin-user-field">
+                    <span>Hero background image (optional replacement)</span>
+                    <input name="hero_image" type="file" accept=".jpg,.jpeg,.png,.webp">
+                    <small class="admin-product-help">JPG, PNG, or WebP; maximum 5 MB.</small>
+                    @if ($errors->getBag('siteSettings')->has('hero_image'))
+                        <small class="admin-field-error">{{ $errors->getBag('siteSettings')->first('hero_image') }}</small>
+                    @endif
+                </label>
+                <img class="website-hero-image-preview" src="{{ $settings->heroImageUrl() }}" alt="Current homepage hero background">
+                <label class="website-image-remove">
+                    <input name="remove_hero_image" type="checkbox" value="1" @checked(old('remove_hero_image'))>
+                    <span>Use the default hero image</span>
+                </label>
+                <div class="website-settings-actions">
+                    <button class="admin-button" type="submit"><i class="bi bi-check2" aria-hidden="true"></i> Save website settings</button>
+                </div>
+            </form>
+        </article>
+
+        <article class="admin-panel website-setting-card">
+            <div class="website-setting-heading">
+                <span class="setting-icon metric-ink"><i class="bi bi-images" aria-hidden="true"></i></span>
+                <span class="admin-status status-neutral">Store assets</span>
+            </div>
+            <h3>Brand and product imagery</h3>
+            <p>Replace the storefront logo here. Product pack images are managed with each product.</p>
+            <form class="website-setting-form" method="post" action="{{ route('admin.website.settings') }}" enctype="multipart/form-data">
+                @csrf
+                @method('PUT')
+                <input type="hidden" name="section" value="imagery">
+                <div class="website-asset-row">
+                    <img class="website-logo-preview" src="{{ $settings->logoUrl() }}" alt="Current store logo">
+                    <span><strong>Store logo</strong><small>Shown in the header, story section, and footer.</small></span>
+                </div>
+                <label class="admin-user-field">
+                    <span>Replace store logo (optional)</span>
+                    <input name="logo" type="file" accept=".jpg,.jpeg,.png,.webp">
+                    <small class="admin-product-help">JPG, PNG, or WebP; maximum 5 MB.</small>
+                    @if ($errors->getBag('siteSettings')->has('logo'))
+                        <small class="admin-field-error">{{ $errors->getBag('siteSettings')->first('logo') }}</small>
+                    @endif
+                </label>
+                <label class="website-image-remove">
+                    <input name="remove_logo" type="checkbox" value="1" @checked(old('remove_logo'))>
+                    <span>Use the default store logo</span>
+                </label>
+                <div class="website-settings-actions">
+                    <button class="admin-button" type="submit"><i class="bi bi-check2" aria-hidden="true"></i> Save website settings</button>
+                </div>
+            </form>
         </article>
     </section>
 

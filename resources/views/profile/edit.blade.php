@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#321b12">
-    <meta name="description" content="Manage your Kavin's V2 Samayal profile.">
-    <title>My profile | Kavin's V2 Samayal</title>
+    <meta name="description" content="Manage your {{ $siteSettings->store_name }} profile.">
+    <title>My profile | {{ $siteSettings->store_name }}</title>
     <link rel="icon" href="{{ asset('styles/images/favicon_io/favicon.ico') }}">
     <link rel="stylesheet" href="{{ asset('styles/bootstrap/bootstrap-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('styles/fonts/Domine.css') }}">
@@ -14,14 +14,14 @@
 </head>
 <body class="profile-page">
     <div class="announcement">
-        <span><i class="bi bi-stars" aria-hidden="true"></i> A taste of tradition, made with love</span>
+        <span><i class="bi bi-stars" aria-hidden="true"></i> {{ $siteSettings->announcement }}</span>
     </div>
 
     <header class="site-header">
         <div class="header-inner">
-            <a class="brand" href="{{ route('home') }}" aria-label="Kavin's V2 Samayal home">
-                <img src="{{ asset('styles/images/logo-tr.png') }}" alt="">
-                <span class="brand-name">Kavin's <strong>V2 Samayal</strong></span>
+            <a class="brand" href="{{ route('home') }}" aria-label="{{ $siteSettings->store_name }} home">
+                <img src="{{ $siteSettings->logoUrl() }}" alt="">
+                <span class="brand-name">{{ $siteSettings->store_name }}</span>
             </a>
             <nav class="desktop-nav" aria-label="Main navigation">
                 <a class="nav-link" href="{{ route('home') }}">Home</a>

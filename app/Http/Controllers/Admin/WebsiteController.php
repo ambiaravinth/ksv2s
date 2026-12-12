@@ -3,20 +3,108 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\SiteSetting;
 use App\Models\SocialLink;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use RuntimeException;
 
 class WebsiteController extends Controller
 {
     public function index(): View
     {
         return view('admin.website', [
+            'settings' => SiteSetting::query()->firstOrFail(),
             'socialPlatforms' => SocialLink::PLATFORMS,
             'socialLinks' => SocialLink::query()->get()->keyBy('platform'),
         ]);
+    }
+
+    public function updateSettings(Request $request): RedirectResponse
+    {
+        $sectionRules = [
+            'identity' => [
+                'store_name' => ['required', 'string', 'max:150'],
+                'tagline' => ['required', 'string', 'max:255'],
+            ],
+            'announcement' => [
+                'announcement' => ['required', 'string', 'max:255'],
+            ],
+            'hero' => [
+                'hero_eyebrow' => ['required', 'string', 'max:120'],
+                'hero_title' => ['required', 'string', 'max:120'],
+                'hero_highlight' => ['required', 'string', 'max:120'],
+                'hero_description' => ['required', 'string', 'max:2000'],
+                'hero_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+                'remove_hero_image' => ['sometimes', 'boolean'],
+            ],
+            'imagery' => [
+                'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+                'remove_logo' => ['sometimes', 'boolean'],
+            ],
+        ];
+        $section = $request->input('section');
+        $fields = \is_string($section) ? ($sectionRules[$section] ?? []) : [];
+        $validator = Validator::make($request->all(), [
+            'section' => ['required', Rule::in(array_keys($sectionRules))],
+            ...$fields,
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()
+                ->route('admin.website')
+                ->withErrors($validator, 'siteSettings')
+                ->withInput($request->except(['logo', 'hero_image']));
+        }
+
+        $data = $validator->validated();
+        unset($data['section']);
+        $settings = SiteSetting::query()->firstOrFail();
+        $oldLogoPath = $settings->logo_path;
+        $oldHeroImagePath = $settings->hero_image_path;
+        $settings->fill(array_intersect_key($data, array_flip([
+            'store_name',
+            'tagline',
+            'announcement',
+            'hero_eyebrow',
+            'hero_title',
+            'hero_highlight',
+            'hero_description',
+        ])));
+
+        if ($section === 'imagery') {
+            $logo = $data['logo'] ?? null;
+            $settings->logo_path = $logo instanceof UploadedFile
+                ? $this->storeWebsiteImage($logo, 'logo')
+                : ($request->boolean('remove_logo') ? null : $oldLogoPath);
+        }
+
+        if ($section === 'hero') {
+            $heroImage = $data['hero_image'] ?? null;
+            $settings->hero_image_path = $heroImage instanceof UploadedFile
+                ? $this->storeWebsiteImage($heroImage, 'hero')
+                : ($request->boolean('remove_hero_image') ? null : $oldHeroImagePath);
+        }
+        $settings->saveOrFail();
+
+        if ($settings->logo_path !== $oldLogoPath) {
+            $this->deleteUploadedImage($oldLogoPath);
+        }
+
+        if ($settings->hero_image_path !== $oldHeroImagePath) {
+            $this->deleteUploadedImage($oldHeroImagePath);
+        }
+
+        return redirect()
+            ->route('admin.website')
+            ->with('siteSettingsStatus', 'Website settings updated.');
     }
 
     public function updateSocialLinks(Request $request): RedirectResponse
@@ -50,5 +138,23 @@ class WebsiteController extends Controller
         return redirect()
             ->route('admin.website')
             ->with('status', 'Social links saved. Blank links are hidden from the public footer.');
+    }
+
+    private function storeWebsiteImage(UploadedFile $image, string $type): string
+    {
+        $path = $image->storePublicly('website/'.$type, 'public');
+
+        if (! \is_string($path)) {
+            throw new RuntimeException('The website image could not be saved.');
+        }
+
+        return $path;
+    }
+
+    private function deleteUploadedImage(?string $path): void
+    {
+        if ($path !== null && Str::startsWith($path, 'website/')) {
+            Storage::disk('public')->delete($path);
+        }
     }
 }

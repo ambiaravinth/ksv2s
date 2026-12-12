@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\SiteSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -27,6 +28,7 @@ class ProfileController extends Controller
         return view('profile.edit', [
             'user' => $user,
             'genders' => self::GENDERS,
+            'siteSettings' => SiteSetting::query()->firstOrFail(),
         ]);
     }
 

@@ -241,7 +241,7 @@ a {
     overflow: hidden;
     color: white;
     background-color: #26160e;
-    background-image: url("./images/background/back001.png");
+    background-image: var(--hero-background, url("./images/background/back001.png"));
     background-position: center;
     background-size: cover;
 }

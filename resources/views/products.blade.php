@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#351d13">
-    <meta name="description" content="Explore the product catalog from Kavin's V2 Samayal.">
-    <title>Products | Kavin's V2 Samayal</title>
+    <meta name="description" content="Explore the product catalog from {{ $siteSettings->store_name }}.">
+    <title>Products | {{ $siteSettings->store_name }}</title>
     <link rel="icon" href="{{ asset('styles/images/favicon_io/favicon.ico') }}">
     <link rel="stylesheet" href="{{ asset('styles/bootstrap/bootstrap-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('styles/fonts/Domine.css') }}">
@@ -14,14 +14,14 @@
 </head>
 <body>
     <div class="announcement">
-        <span><i class="bi bi-stars" aria-hidden="true"></i> A taste of tradition, made with love</span>
+        <span><i class="bi bi-stars" aria-hidden="true"></i> {{ $siteSettings->announcement }}</span>
     </div>
 
     <header class="site-header">
         <div class="header-inner">
-            <a class="brand" href="{{ route('home') }}" aria-label="Kavin's V2 Samayal home">
-                <img src="{{ asset('styles/images/logo-tr.png') }}" alt="">
-                <span class="brand-name">Kavin's <strong>V2 Samayal</strong></span>
+            <a class="brand" href="{{ route('home') }}" aria-label="{{ $siteSettings->store_name }} home">
+                <img src="{{ $siteSettings->logoUrl() }}" alt="">
+                <span class="brand-name">{{ $siteSettings->store_name }}</span>
             </a>
 
             <nav class="desktop-nav" aria-label="Main navigation">
@@ -62,7 +62,7 @@
         <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
             <div class="catalog-heading">
                 <div>
-                    <p class="eyebrow eyebrow-dark">Kavin's V2 Samayal</p>
+                    <p class="eyebrow eyebrow-dark">{{ $siteSettings->store_name }}</p>
                     <h2 id="catalog-title">Our <em>products</em></h2>
                     <p>Browse the current product catalog.</p>
                 </div>
@@ -163,13 +163,13 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <a class="brand footer-brand" href="{{ route('home') }}">
-                <img src="{{ asset('styles/images/logo-tr.png') }}" alt="">
-                <span class="brand-name">Kavin's <strong>V2 Samayal</strong></span>
+                <img src="{{ $siteSettings->logoUrl() }}" alt="">
+                <span class="brand-name">{{ $siteSettings->store_name }}</span>
             </a>
-            <p>Traditional flavours, homemade with love.</p>
+            <p>{{ $siteSettings->tagline }}</p>
             @include('partials.social-links')
             <div class="footer-bottom">
-                <span>© {{ date('Y') }} Kavin's V2 Samayal</span>
+                <span>© {{ date('Y') }} {{ $siteSettings->store_name }}</span>
                 <a href="#catalog">Back to products <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
             </div>
         </div>
