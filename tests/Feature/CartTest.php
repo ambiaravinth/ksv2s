@@ -121,7 +121,7 @@ class CartTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_buy_now_opens_a_product_specific_place_order_page_without_creating_an_order(): void
+    public function test_buy_now_opens_a_product_specific_checkout_page_without_creating_an_order_yet(): void
     {
         $product = $this->createProduct();
         $user = User::factory()->create(['role' => User::ROLE_NORMAL]);
@@ -132,10 +132,10 @@ class CartTest extends TestCase
             ->assertSee('Place your order')
             ->assertSee($product->name)
             ->assertSee('₹25.00')
-            ->assertSee('No order has been submitted.')
-            ->assertSee('Place order · Coming soon');
+            ->assertSee('Place order · ₹25.00');
 
         $this->assertSame(0, CartItem::query()->count());
+        $this->assertDatabaseCount('orders', 0);
     }
 
     public function test_successful_login_resumes_guest_add_to_cart_action(): void

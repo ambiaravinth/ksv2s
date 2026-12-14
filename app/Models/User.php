@@ -18,6 +18,10 @@ use Illuminate\Notifications\Notifiable;
  * @property string $email
  * @property string $role
  * @property bool $is_active
+ * @property string|null $mobile
+ * @property string|null $address
+ * @property string|null $landmark
+ * @property string|null $pincode
  */
 class User extends Authenticatable implements MustVerifyEmailContract
 {
@@ -52,7 +56,7 @@ class User extends Authenticatable implements MustVerifyEmailContract
     public const PERMISSION_MANAGE_SUPERADMIN_PERMISSIONS = 'permissions.manage-superadmin';
 
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, MustVerifyEmailTrait;
+    use HasFactory, MustVerifyEmailTrait, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -112,6 +116,11 @@ class User extends Authenticatable implements MustVerifyEmailContract
     public function cartItems(): HasMany
     {
         return $this->hasMany(CartItem::class);
+    }
+
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class);
     }
 
     public function hasPermission(string $permission): bool

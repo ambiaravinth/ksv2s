@@ -1,21 +1,23 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\LogController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\WebsiteController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\EmailVerificationController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Product;
 use App\Models\SiteSetting;
 use App\Models\SocialLink;
 use App\Models\User;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     $siteSettings = SiteSetting::query()->firstOrFail();
@@ -37,7 +39,6 @@ Route::get('/', function () {
             ->keyBy('platform'),
     ]);
 })->name('home');
-
 
 Route::get('/login', function () {
     if (auth()->check()) {
@@ -70,7 +71,6 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout.submit');
 
-
 Route::get('/products', function () {
     $siteSettings = SiteSetting::query()->firstOrFail();
     $products = Product::query()
@@ -96,12 +96,21 @@ Route::get('/products', function () {
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/my-orders', [OrderController::class, 'index'])->name('my-orders');
+    Route::post('/place-order/{product}', [OrderController::class, 'buyNow'])->name('cart.place-order.submit');
+    Route::post('/cart/checkout', [OrderController::class, 'checkoutCart'])->name('cart.checkout');
+    Route::post('/my-orders/{order}/pay', [OrderController::class, 'payAgain'])->name('my-orders.pay');
+    Route::get('/payments/cashfree/return/{order}', [OrderController::class, 'cashfreeReturn'])->name('payments.cashfree.return');
     Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
     Route::post('/cart/items/{product}', [CartController::class, 'store'])->name('cart.items.store');
     Route::patch('/cart/items/{product}', [CartController::class, 'update'])->name('cart.items.update');
     Route::delete('/cart/items/{product}', [CartController::class, 'destroy'])->name('cart.items.destroy');
     Route::get('/place-order/{product}', [CartController::class, 'placeOrder'])->name('cart.place-order');
 });
+
+Route::post('/payments/cashfree/webhook', [OrderController::class, 'cashfreeWebhook'])
+    ->withoutMiddleware(ValidateCsrfToken::class)
+    ->name('payments.cashfree.webhook');
 
 Route::prefix('admin')
     ->name('admin.')
@@ -186,9 +195,10 @@ Route::prefix('admin')
             ->middleware('permission:products.manage')
             ->name('products.destroy');
 
-        Route::get('/orders', function () {
-            return view('admin.orders');
-        })->middleware('permission:orders.manage')->name('orders');
+        Route::get('/orders', [AdminOrderController::class, 'index'])
+            ->middleware('permission:orders.manage')->name('orders');
+        Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])
+            ->middleware('permission:orders.manage')->name('orders.status');
 
         Route::get('/stocks', function () {
             return view('admin.stocks');
@@ -203,4 +213,7 @@ Route::prefix('admin')
         Route::put('/website/social-links', [WebsiteController::class, 'updateSocialLinks'])
             ->middleware('permission:website.manage')
             ->name('website.social-links');
+        Route::put('/website/cashfree', [WebsiteController::class, 'updateCashfree'])
+            ->middleware(['permission:website.manage', 'superadmin'])
+            ->name('website.cashfree');
     });

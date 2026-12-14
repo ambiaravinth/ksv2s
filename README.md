@@ -17,3 +17,9 @@ php artisan db:seed --class=PromoteConfiguredSuperadminSeeder
 ## Apache hosting
 
 The recommended setup is to point the domain's document root to the project's `public` directory and keep the Laravel application files outside the web root. If the project is installed directly in the domain's web root and the document root cannot be changed, the root front controller and `.htaccess` keep URLs clean, serve uploaded images from Laravel's public storage, and block direct requests to application files. The host must allow `.htaccess` overrides and have `mod_rewrite` enabled. Set `APP_DEBUG=false` in production.
+
+## Cashfree checkout
+
+After migrations are applied, a superadmin can configure Cashfree from **Admin → Website management → Cashfree payments**. Set the environment to Sandbox while testing, enter the App ID and Secret Key, and enable checkout. Saved credentials are encrypted with Laravel's `APP_KEY`; leave the credential fields blank when changing the environment or enabled state to keep the current keys. Only superadmins can view or update this payment configuration.
+
+For production, set `APP_URL` to the public HTTPS storefront URL, switch the Cashfree environment to Production, and configure the Cashfree payment webhook to send events to `https://your-store.example/payments/cashfree/webhook`. Keep `APP_DEBUG=false` and back up `APP_KEY`; changing it makes previously encrypted gateway credentials unreadable. Orders are recorded before payment, become confirmed only after Cashfree verification, and can be tracked by customers from **My orders**.

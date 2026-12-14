@@ -214,4 +214,63 @@
             <button class="admin-button" type="submit"><i class="bi bi-check2" aria-hidden="true"></i> Save social links</button>
         </form>
     </section>
+
+    @if ($isSuperadmin)
+        <section class="admin-panel website-social-panel" aria-labelledby="cashfree-settings-heading">
+            <div class="admin-panel-heading">
+                <div>
+                    <h2 id="cashfree-settings-heading">Cashfree payments</h2>
+                    <p>Configure the API credentials used to create and verify customer payments. Credentials are encrypted at rest and are never shown after saving.</p>
+                </div>
+                @if ($cashfreeSettings?->is_enabled && $cashfreeSettings->hasCredentials())
+                    <span class="admin-status status-live">Enabled</span>
+                @else
+                    <span class="admin-status status-neutral">Disabled</span>
+                @endif
+            </div>
+
+            <form class="website-social-form" method="post" action="{{ route('admin.website.cashfree') }}">
+                @csrf
+                @method('PUT')
+                <div class="website-social-grid">
+                    <label class="admin-user-field">
+                        <span>Environment</span>
+                        <select name="environment" required>
+                            <option value="sandbox" @selected(old('environment', $cashfreeSettings?->environment ?? 'sandbox') === 'sandbox')>Sandbox / test</option>
+                            <option value="production" @selected(old('environment', $cashfreeSettings?->environment ?? 'sandbox') === 'production')>Production / live</option>
+                        </select>
+                        @if ($errors->getBag('cashfreeSettings')->has('environment'))
+                            <small class="admin-field-error">{{ $errors->getBag('cashfreeSettings')->first('environment') }}</small>
+                        @endif
+                    </label>
+                    <label class="admin-user-field">
+                        <span>Cashfree App ID</span>
+                        <input name="app_id" type="text" maxlength="255" autocomplete="off" placeholder="{{ $cashfreeSettings?->hasCredentials() ? 'Saved — leave blank to keep current App ID' : 'Enter your Cashfree App ID' }}">
+                        @if ($errors->getBag('cashfreeSettings')->has('app_id'))
+                            <small class="admin-field-error">{{ $errors->getBag('cashfreeSettings')->first('app_id') }}</small>
+                        @endif
+                    </label>
+                    <label class="admin-user-field">
+                        <span>Cashfree Secret Key</span>
+                        <input name="secret_key" type="password" maxlength="4000" autocomplete="new-password" placeholder="{{ $cashfreeSettings?->hasCredentials() ? 'Saved — leave blank to keep current key' : 'Enter your Cashfree Secret Key' }}">
+                        @if ($errors->getBag('cashfreeSettings')->has('secret_key'))
+                            <small class="admin-field-error">{{ $errors->getBag('cashfreeSettings')->first('secret_key') }}</small>
+                        @endif
+                    </label>
+                </div>
+                <label class="website-image-remove">
+                    <input name="is_enabled" type="checkbox" value="1" @checked(old('is_enabled', $cashfreeSettings?->is_enabled ?? false))>
+                    <span>Enable Cashfree checkout</span>
+                </label>
+                <label class="website-image-remove">
+                    <input name="clear_credentials" type="checkbox" value="1">
+                    <span>Remove saved credentials</span>
+                </label>
+                @if ($errors->getBag('cashfreeSettings')->any())
+                    <div class="admin-field-error" role="alert">{{ $errors->getBag('cashfreeSettings')->first() }}</div>
+                @endif
+                <button class="admin-button" type="submit"><i class="bi bi-shield-lock" aria-hidden="true"></i> Save Cashfree settings</button>
+            </form>
+        </section>
+    @endif
 @endsection

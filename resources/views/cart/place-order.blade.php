@@ -35,6 +35,7 @@
                     <a href="{{ route('home') }}">Home</a>
                     <a href="{{ route('products') }}">Products</a>
                     <a href="{{ route('cart.index') }}">Your cart</a>
+                    <a href="{{ route('my-orders') }}">My orders</a>
                 </nav>
             </details>
         </div>
@@ -69,8 +70,12 @@
                     <span>Total</span>
                     <strong>₹{{ number_format((float) $product->price, 2) }}</strong>
                 </div>
-                <p class="checkout-coming-soon"><i class="bi bi-info-circle" aria-hidden="true"></i> Order placement is not available yet. No order has been submitted.</p>
-                <button class="cart-primary-link" type="button" disabled>Place order · Coming soon</button>
+                <p class="checkout-coming-soon"><i class="bi bi-info-circle" aria-hidden="true"></i> Payment will be securely processed by Cashfree. Your delivery details are taken from your profile.</p>
+                <form method="post" action="{{ route('cart.place-order.submit', $product) }}">
+                @csrf
+                <button class="cart-primary-link" type="submit">Place order · ₹{{ number_format((float) $product->price, 2) }}</button>
+                </form>
+                <a class="cart-back-link" href="{{ route('my-orders') }}">View my orders</a>
                 <a class="cart-back-link" href="{{ route('products') }}">Back to products</a>
             </aside>
         </div>

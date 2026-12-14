@@ -3,15 +3,17 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\CashfreeSetting;
 use App\Models\SiteSetting;
 use App\Models\SocialLink;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use RuntimeException;
@@ -20,11 +22,68 @@ class WebsiteController extends Controller
 {
     public function index(): View
     {
+        $isSuperadmin = auth()->user()?->role === User::ROLE_SUPERADMIN;
+
         return view('admin.website', [
             'settings' => SiteSetting::query()->firstOrFail(),
+            'cashfreeSettings' => $isSuperadmin ? CashfreeSetting::query()->first() : null,
+            'isSuperadmin' => $isSuperadmin,
             'socialPlatforms' => SocialLink::PLATFORMS,
             'socialLinks' => SocialLink::query()->get()->keyBy('platform'),
         ]);
+    }
+
+    public function updateCashfree(Request $request): RedirectResponse
+    {
+        $validator = Validator::make($request->all(), [
+            'is_enabled' => ['sometimes', 'boolean'],
+            'environment' => ['required', Rule::in(['sandbox', 'production'])],
+            'app_id' => ['nullable', 'string', 'max:255'],
+            'secret_key' => ['nullable', 'string', 'max:4000'],
+            'clear_credentials' => ['sometimes', 'boolean'],
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()
+                ->route('admin.website')
+                ->withErrors($validator, 'cashfreeSettings')
+                ->withInput($request->except('secret_key'));
+        }
+
+        $validated = $validator->validated();
+
+        $settings = CashfreeSetting::query()->first() ?? new CashfreeSetting;
+
+        if ($request->boolean('clear_credentials')) {
+            $settings->app_id = null;
+            $settings->secret_key = null;
+        } else {
+            if (filled($validated['app_id'] ?? null)) {
+                $settings->app_id = trim($validated['app_id']);
+            }
+
+            if (filled($validated['secret_key'] ?? null)) {
+                $settings->secret_key = trim($validated['secret_key']);
+            }
+        }
+
+        $settings->environment = $validated['environment'];
+        $settings->is_enabled = $request->boolean('is_enabled');
+
+        if ($settings->is_enabled && ! $settings->hasCredentials()) {
+            return redirect()
+                ->route('admin.website')
+                ->withErrors([
+                    'secret_key' => 'Enter both Cashfree credentials before enabling payments.',
+                ], 'cashfreeSettings')
+                ->withInput($request->except('secret_key'));
+        }
+
+        $settings->saveOrFail();
+
+        return redirect()
+            ->route('admin.website')
+            ->with('cashfreeStatus', 'Cashfree payment settings saved.');
     }
 
     public function updateSettings(Request $request): RedirectResponse

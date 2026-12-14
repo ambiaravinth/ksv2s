@@ -1,78 +1,81 @@
 @extends('admin.layout')
 
 @section('title', 'Orders')
-@section('description', 'Review sample orders and incoming customer leads in one place.')
-
-@section('page_actions')
-    <button class="admin-button" type="button" disabled><i class="bi bi-plus-lg" aria-hidden="true"></i> Create order</button>
-@endsection
+@section('description', 'Review customer orders, payment state, and fulfillment progress.')
 
 @section('content')
-    @php
-        $orders = [
-            ['reference' => 'DEMO-104', 'customer' => 'Sample customer 01', 'items' => 'Honeycomb chips · 12 packs', 'total' => '₹60.00', 'status' => 'New', 'statusClass' => 'status-waiting'],
-            ['reference' => 'DEMO-103', 'customer' => 'Sample customer 02', 'items' => 'Honeycomb chips · 6 packs', 'total' => '₹30.00', 'status' => 'Preparing', 'statusClass' => 'status-preparing'],
-            ['reference' => 'DEMO-102', 'customer' => 'Sample customer 03', 'items' => 'Honeycomb chips · 20 packs', 'total' => '₹100.00', 'status' => 'Ready', 'statusClass' => 'status-live'],
-        ];
-
-        $leads = [
-            ['name' => 'Sample lead 01', 'enquiry' => 'Bulk order enquiry', 'message' => 'Interested in ordering honeycomb chips for an event.', 'status' => 'New'],
-            ['name' => 'Sample lead 02', 'enquiry' => 'Product enquiry', 'message' => 'Would like more details about the 35 g pack.', 'status' => 'Follow up'],
-        ];
-    @endphp
-
-    <div class="admin-data-notice">
-        <i class="bi bi-info-circle" aria-hidden="true"></i>
-        <span><strong>Temporary examples:</strong> The orders and leads below are sample entries for layout preview, not live customer data.</span>
-    </div>
-
     <div class="admin-stat-row">
-        <article class="admin-stat-card"><span class="admin-stat-icon metric-spice"><i class="bi bi-receipt" aria-hidden="true"></i></span><span><small>Sample orders</small><strong>3 examples</strong></span></article>
-        <article class="admin-stat-card"><span class="admin-stat-icon metric-gold"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span><span><small>Need attention</small><strong>1 new</strong></span></article>
-        <article class="admin-stat-card"><span class="admin-stat-icon metric-green"><i class="bi bi-chat-dots" aria-hidden="true"></i></span><span><small>Sample leads</small><strong>2 examples</strong></span></article>
+        <article class="admin-stat-card"><span class="admin-stat-icon metric-spice"><i class="bi bi-receipt" aria-hidden="true"></i></span><span><small>Total orders</small><strong>{{ $orderCount }}</strong></span></article>
+        <article class="admin-stat-card"><span class="admin-stat-icon metric-gold"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span><span><small>Awaiting payment</small><strong>{{ $pendingPaymentCount }}</strong></span></article>
+        <article class="admin-stat-card"><span class="admin-stat-icon metric-green"><i class="bi bi-check2-circle" aria-hidden="true"></i></span><span><small>Paid orders</small><strong>{{ $paidOrderCount }}</strong></span></article>
     </div>
 
     <section class="admin-panel admin-table-panel admin-orders-panel">
         <div class="admin-panel-heading">
-            <div><h2>Recent orders</h2><p>Example order details and fulfillment status.</p></div>
-            <span class="admin-status status-neutral">Sample data</span>
+            <div><h2>Customer orders</h2><p>Payment is verified by Cashfree. Update fulfillment status after payment.</p></div>
         </div>
         <div class="admin-table-scroll">
             <table class="admin-table">
-                <thead><tr><th>Reference</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+                <thead>
+                    <tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Fulfillment</th></tr>
+                </thead>
                 <tbody>
-                    @foreach ($orders as $order)
+                    @forelse ($orders as $order)
                         <tr>
-                            <td><strong>{{ $order['reference'] }}</strong></td>
-                            <td>{{ $order['customer'] }}</td>
-                            <td>{{ $order['items'] }}</td>
-                            <td><strong>{{ $order['total'] }}</strong></td>
-                            <td><span class="admin-status {{ $order['statusClass'] }}">{{ $order['status'] }}</span></td>
+                            <td><strong>{{ $order->order_number }}</strong><br><small>{{ $order->created_at->format('M j, Y g:i A') }}</small></td>
+                            <td>{{ $order->customer_name }}<br><small>{{ $order->customer_email }} · {{ $order->customer_phone }}</small></td>
+                            <td>
+                                @foreach ($order->items as $item)
+                                    <div>{{ $item->product_name }} × {{ $item->quantity }}</div>
+                                @endforeach
+                            </td>
+                            <td><strong>₹{{ number_format((float) $order->total, 2) }}</strong></td>
+                            <td><span class="admin-status {{ $order->payment_status === 'paid' ? 'status-live' : ($order->payment_status === 'failed' ? 'status-waiting' : 'status-neutral') }}">{{ ucfirst($order->payment_status) }}</span></td>
+                            <td>
+                                @if ($order->payment_status === \App\Models\Order::PAYMENT_PAID)
+                                    <form method="post" action="{{ route('admin.orders.status', $order) }}">
+                                        @csrf
+                                        @method('PATCH')
+                                        <label class="admin-user-field">
+                                            <span class="sr-only">Fulfillment status for {{ $order->order_number }}</span>
+                                            <select
+                                                name="status"
+                                                data-current-status="{{ $order->status }}"
+                                                onchange="confirmFulfillmentChange(this)">
+                                                @foreach (\App\Models\Order::FULFILLMENT_STATUSES as $status => $label)
+                                                    <option value="{{ $status }}" @selected($order->status === $status)>{{ $label }}</option>
+                                                @endforeach
+                                            </select>
+                                        </label>
+                                    </form>
+                                @else
+                                    <span class="admin-status status-neutral">{{ str($order->status)->replace('_', ' ')->title() }}</span>
+                                @endif
+                            </td>
                         </tr>
-                    @endforeach
+                        @if ($order->delivery_address)
+                            <tr><td colspan="6"><small>Delivery: {{ $order->delivery_address }}@if ($order->delivery_landmark), {{ $order->delivery_landmark }}@endif @if ($order->delivery_pincode) · {{ $order->delivery_pincode }}@endif</small></td></tr>
+                        @endif
+                    @empty
+                        <tr><td colspan="6">There are no customer orders yet.</td></tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
-        <p class="admin-table-footnote"><i class="bi bi-info-circle" aria-hidden="true"></i> Order creation, status changes, and fulfillment are not connected.</p>
+        {{ $orders->links('vendor.pagination.admin') }}
     </section>
 
-    <section class="admin-panel admin-leads-panel">
-        <div class="admin-panel-heading">
-            <div><h2>Customer leads</h2><p>Example enquiries for a future lead follow-up workflow.</p></div>
-            <span class="admin-status status-neutral">Sample data</span>
-        </div>
-        <div class="admin-lead-list">
-            @foreach ($leads as $lead)
-                <article class="admin-lead-card">
-                    <span class="admin-lead-icon"><i class="bi bi-chat-left-text" aria-hidden="true"></i></span>
-                    <div class="admin-lead-copy">
-                        <div class="admin-lead-heading"><strong>{{ $lead['name'] }}</strong><span class="admin-status status-waiting">{{ $lead['status'] }}</span></div>
-                        <h3>{{ $lead['enquiry'] }}</h3>
-                        <p>{{ $lead['message'] }}</p>
-                    </div>
-                    <button class="admin-inline-action" type="button" disabled><i class="bi bi-arrow-return-right" aria-hidden="true"></i> Follow up unavailable</button>
-                </article>
-            @endforeach
-        </div>
-    </section>
+    <script>
+        function confirmFulfillmentChange(select) {
+            const previousStatus = select.dataset.currentStatus;
+            const selectedStatus = select.options[select.selectedIndex].text;
+
+            if (!window.confirm(`Change fulfillment status to "${selectedStatus}"?`)) {
+                select.value = previousStatus;
+                return;
+            }
+
+            select.form.submit();
+        }
+    </script>
 @endsection

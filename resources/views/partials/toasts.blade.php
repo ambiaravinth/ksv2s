@@ -1,7 +1,7 @@
 @php
     $toastNotifications = collect();
 
-    foreach (['status', 'siteSettingsStatus'] as $sessionKey) {
+    foreach (['status', 'siteSettingsStatus', 'cashfreeStatus'] as $sessionKey) {
         $message = session($sessionKey);
 
         if (is_string($message) && $message !== '') {

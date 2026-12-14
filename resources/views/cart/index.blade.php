@@ -35,6 +35,7 @@
                     <a href="{{ route('home') }}">Home</a>
                     <a href="{{ route('products') }}">Products</a>
                     <a href="{{ route('cart.index') }}">Your cart</a>
+                    <a href="{{ route('my-orders') }}">My orders</a>
                 </nav>
             </details>
         </div>
@@ -107,7 +108,15 @@
                         <span>Available items total</span>
                         <strong>₹{{ number_format($cartTotal, 2) }}</strong>
                     </div>
-                    <p>Final order details will be available when order placement is enabled.</p>
+                    @if ($items->contains(fn ($item) => ! $item->product->is_active))
+                        <p>Remove unavailable products before continuing to checkout.</p>
+                    @else
+                        <p>Place your order securely with Cashfree.</p>
+                        <form method="post" action="{{ route('cart.checkout') }}">
+                            @csrf
+                            <button class="cart-primary-link" type="submit">Continue to payment <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+                        </form>
+                    @endif
                     <a class="cart-primary-link" href="{{ route('products') }}">Continue shopping <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
                 </aside>
             </div>

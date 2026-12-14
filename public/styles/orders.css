@@ -1,0 +1,104 @@
+.order-history {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.order-history-card {
+    padding: clamp(1.1rem, 3vw, 1.7rem);
+    border: 1px solid rgba(68, 42, 27, .12);
+    border-radius: 1.25rem;
+    background: #fffdf9;
+    box-shadow: 0 16px 40px rgba(58, 35, 18, .07);
+}
+
+.order-history-heading,
+.order-history-footer,
+.order-history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.order-history-heading h2 {
+    margin: .25rem 0 0;
+    font-family: var(--font-display, Georgia, serif);
+    font-size: 1.2rem;
+}
+
+.order-history-items {
+    display: grid;
+    gap: .75rem;
+    margin: 1.25rem 0;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(68, 42, 27, .1);
+    border-bottom: 1px solid rgba(68, 42, 27, .1);
+}
+
+.order-history-item {
+    color: #59473a;
+    font-size: .94rem;
+}
+
+.order-status {
+    padding: .45rem .7rem;
+    border-radius: 999px;
+    background: #f0eadf;
+    color: #5d4431;
+    font-size: .78rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.order-status-new,
+.order-status-delivered,
+.order-payment-paid {
+    background: #e6f4ea;
+    color: #216b3a;
+}
+
+.order-status-pending_payment,
+.order-payment-pending {
+    background: #fff2d6;
+    color: #805c0a;
+}
+
+.order-status-cancelled,
+.order-payment-failed {
+    background: #fce8e6;
+    color: #a12e24;
+}
+
+.order-history-footer {
+    flex-wrap: wrap;
+    color: #59473a;
+}
+
+.order-history-footer form {
+    margin-left: auto;
+}
+
+.order-history-footer .cart-primary-link {
+    border: 0;
+    cursor: pointer;
+}
+
+.order-delivery-address {
+    margin: 1rem 0 0;
+    color: #786557;
+    font-size: .9rem;
+}
+
+@media (max-width: 600px) {
+    .order-history-heading,
+    .order-history-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .order-history-footer form {
+        margin-left: 0;
+    }
+}

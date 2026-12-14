@@ -9,6 +9,10 @@
                     <span class="cart-count" aria-hidden="true">{{ $cartCount > 99 ? '99+' : $cartCount }}</span>
                 @endif
             </a>
+            <a class="sign-in-link" href="{{ route('my-orders') }}">
+                <i class="bi bi-receipt" aria-hidden="true"></i>
+                <span>My orders</span>
+            </a>
         @endif
         <a class="sign-in-link" href="{{ route('profile.edit') }}">
             <i class="bi bi-person-vcard" aria-hidden="true"></i>
