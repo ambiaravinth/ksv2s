@@ -2,9 +2,9 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
 use App\Models\Permission;
 use App\Models\Role;
+use App\Models\User;
 use Database\Seeders\PromoteConfiguredSuperadminSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
@@ -104,12 +104,18 @@ class AdminUserManagementTest extends TestCase
             ->assertRedirect(route('login'));
 
         $this->post(route('login.submit'), [
-                'email' => $admin->email,
-                'password' => 'secret-password',
-            ])
+            'email' => $admin->email,
+            'password' => 'secret-password',
+        ])
             ->assertRedirect(route('admin.dashboard'));
 
-        $this->get(route('admin.dashboard'))->assertOk();
+        $this->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('Catalog products')
+            ->assertSee('User accounts')
+            ->assertSee('Orders')
+            ->assertSee('Website settings')
+            ->assertSee('View website');
     }
 
     /**

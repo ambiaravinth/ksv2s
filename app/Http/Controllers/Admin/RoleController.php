@@ -8,6 +8,7 @@ use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -72,13 +73,22 @@ class RoleController extends Controller
             ])->withInput();
         }
 
-        Role::create([
-            'key' => $key,
-            'name' => $name,
-            'is_system' => false,
-        ]);
+        DB::transaction(function () use ($key, $name): void {
+            $role = Role::create([
+                'key' => $key,
+                'name' => $name,
+                'is_system' => false,
+            ]);
+            $dashboardPermission = Permission::query()
+                ->where('key', User::PERMISSION_ADMIN_DASHBOARD)
+                ->firstOrFail();
 
-        return redirect()->route('admin.roles')->with('status', 'Role created. Assign permissions to enable its access.');
+            $role->permissions()->attach($dashboardPermission);
+        });
+
+        return redirect()
+            ->route('admin.roles')
+            ->with('status', 'Role created with dashboard access. Assign permissions to enable other sections.');
     }
 
     public function updateName(Request $request, Role $role): RedirectResponse
@@ -127,6 +137,12 @@ class RoleController extends Controller
         $selectedKeys = $selectedPermissions->pluck('key')->all();
         $selectedSuperadminPermission = array_intersect($selectedKeys, self::SUPERADMIN_ONLY_PERMISSIONS) !== [];
 
+        if ($role->key === User::ROLE_NORMAL && $selectedKeys !== []) {
+            return redirect()->route('admin.roles')->withErrors([
+                'permissions' => 'The normal user role is public-only and cannot receive admin permissions.',
+            ]);
+        }
+
         if (
             (
                 $actor->role !== User::ROLE_SUPERADMIN
@@ -166,6 +182,13 @@ class RoleController extends Controller
                     'permissions' => 'Keep your current role-management permissions so you do not lock yourself out.',
                 ]);
             }
+        }
+
+        if ($role->key !== User::ROLE_NORMAL) {
+            $dashboardPermissionId = Permission::query()
+                ->where('key', User::PERMISSION_ADMIN_DASHBOARD)
+                ->value('id');
+            $permissionIds[] = $dashboardPermissionId;
         }
 
         if (

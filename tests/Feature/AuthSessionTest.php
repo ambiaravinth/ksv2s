@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Permission;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
@@ -13,6 +15,11 @@ class AuthSessionTest extends TestCase
 
     public function test_normal_user_sign_in_always_redirects_to_home_and_cannot_open_admin_pages(): void
     {
+        Role::query()
+            ->where('key', User::ROLE_NORMAL)
+            ->firstOrFail()
+            ->permissions()
+            ->attach(Permission::query()->where('key', User::PERMISSION_ADMIN_DASHBOARD)->firstOrFail());
         $user = User::factory()->create([
             'email' => 'normal@example.com',
             'password' => 'secret-password',
@@ -30,6 +37,53 @@ class AuthSessionTest extends TestCase
         $this->get(route('admin.dashboard'))
             ->assertForbidden()
             ->assertSee("Sorry, you don't have permission");
+    }
+
+    public function test_custom_roles_land_on_the_admin_dashboard_and_only_access_assigned_sections(): void
+    {
+        $roleManager = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $this->actingAs($roleManager)
+            ->post(route('admin.roles.store'), ['name' => 'Staff'])
+            ->assertRedirect(route('admin.roles'));
+
+        $staffRole = Role::query()->where('key', 'staff')->firstOrFail();
+        $ordersPermission = Permission::query()->where('key', 'orders.manage')->firstOrFail();
+        $this->put(route('admin.roles.update-permissions', $staffRole), [
+            'permissions' => [$ordersPermission->id],
+        ])->assertRedirect(route('admin.roles'));
+
+        $this->assertTrue($staffRole->fresh()->permissions->contains('key', User::PERMISSION_ADMIN_DASHBOARD));
+        $this->assertTrue($staffRole->fresh()->permissions->contains('key', 'orders.manage'));
+        $this->assertFalse($staffRole->fresh()->permissions->contains('key', 'products.manage'));
+
+        $staff = User::factory()->create([
+            'email' => 'staff@example.com',
+            'password' => 'secret-password',
+            'role' => $staffRole->key,
+        ]);
+        $this->post(route('logout.submit'))->assertRedirect(route('home'));
+
+        $this->post(route('login.submit'), [
+            'email' => $staff->email,
+            'password' => 'secret-password',
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('Recent orders')
+            ->assertSee('Orders')
+            ->assertDontSee('Catalog products')
+            ->assertDontSee('Product catalog')
+            ->assertDontSee('User accounts')
+            ->assertDontSee('Website settings')
+            ->assertDontSee('View website')
+            ->assertDontSee('View public website');
+        $this->get(route('admin.orders'))->assertOk();
+        $this->get(route('admin.products'))->assertForbidden();
+        $this->get(route('cart.index'))->assertForbidden();
+        $this->get(route('products'))
+            ->assertOk()
+            ->assertDontSee('Add to cart');
     }
 
     public function test_unknown_pages_show_a_friendly_not_found_page(): void

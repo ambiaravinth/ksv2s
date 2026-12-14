@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Permission;
+use App\Models\Role;
 use App\Models\SiteSetting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -25,7 +27,10 @@ class WebsiteManagementTest extends TestCase
             ->assertSee('Store identity')
             ->assertSee('Announcement banner')
             ->assertSee('Homepage hero')
-            ->assertSee('Brand and product imagery');
+            ->assertSee('Brand and product imagery')
+            ->assertSee('View website')
+            ->assertSee('View public website')
+            ->assertSee('Open public website');
         $this->assertSame(4, substr_count($page->getContent(), 'Save website settings'));
 
         $this->actingAs($admin)
@@ -164,6 +169,28 @@ class WebsiteManagementTest extends TestCase
             "Kavin's V2 Samayal",
             SiteSetting::query()->firstOrFail()->store_name
         );
+    }
+
+    public function test_custom_website_manager_does_not_see_public_website_links(): void
+    {
+        $roleManager = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $this->actingAs($roleManager)
+            ->post(route('admin.roles.store'), ['name' => 'Website Editor'])
+            ->assertRedirect(route('admin.roles'));
+
+        $role = Role::query()->where('key', 'website-editor')->firstOrFail();
+        $websitePermission = Permission::query()->where('key', 'website.manage')->firstOrFail();
+        $this->put(route('admin.roles.update-permissions', $role), [
+            'permissions' => [$websitePermission->id],
+        ])->assertRedirect(route('admin.roles'));
+
+        $editor = User::factory()->create(['role' => $role->key]);
+        $this->actingAs($editor)
+            ->get(route('admin.website'))
+            ->assertOk()
+            ->assertDontSee('View website')
+            ->assertDontSee('View public website')
+            ->assertDontSee('Open public website');
     }
 
     public function test_status_and_validation_messages_render_as_auto_dismissing_toasts(): void

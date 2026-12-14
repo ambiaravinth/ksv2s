@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="{{ asset('styles/toast.css') }}">
 </head>
 <body>
+    @php($canViewPublicWebsite = in_array(auth()->user()->role, [\App\Models\User::ROLE_ADMIN, \App\Models\User::ROLE_SUPERADMIN], true))
     <div class="admin-shell">
         <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin sidebar">
             <a class="admin-brand" href="{{ route('admin.dashboard') }}">
@@ -69,10 +70,12 @@
             </nav>
 
             <div class="admin-sidebar-bottom">
-                <a class="admin-view-site" href="{{ route('home') }}">
-                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                    <span>View public website</span>
-                </a>
+                @if ($canViewPublicWebsite)
+                    <a class="admin-view-site" href="{{ route('home') }}">
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        <span>View public website</span>
+                    </a>
+                @endif
                 <a class="admin-view-site" href="{{ route('profile.edit') }}">
                     <i class="bi bi-person-vcard" aria-hidden="true"></i>
                     <span>My profile</span>
@@ -98,13 +101,15 @@
                 <div class="admin-breadcrumb">
                     <span>Admin</span><i class="bi bi-chevron-right" aria-hidden="true"></i><strong>@yield('title')</strong>
                 </div>
-                <a class="admin-topbar-site" href="{{ route('home') }}"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>View website</span></a>
+                @if ($canViewPublicWebsite)
+                    <a class="admin-topbar-site" href="{{ route('home') }}"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>View website</span></a>
+                @endif
             </header>
 
             <main class="admin-main">
                 <div class="admin-preview-notice" role="note">
                     <i class="bi bi-info-circle" aria-hidden="true"></i>
-                    <span><strong>Restricted workspace.</strong> Access is limited to authenticated admins and superadmins.</span>
+                    <span><strong>Restricted workspace.</strong> Sections are available according to your role permissions.</span>
                 </div>
 
                 <div class="admin-page-heading">

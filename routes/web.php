@@ -12,11 +12,13 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
+use App\Models\Order;
 use App\Models\Product;
 use App\Models\SiteSetting;
 use App\Models\SocialLink;
 use App\Models\User;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -116,17 +118,32 @@ Route::prefix('admin')
     ->name('admin.')
     ->middleware('auth')
     ->group(function () {
-        Route::get('/', function () {
-            $products = Product::query()
-                ->where('is_active', true)
-                ->orderBy('sort_order')
-                ->orderBy('id')
-                ->limit(5)
-                ->get();
+        Route::get('/', function (Request $request) {
+            $user = $request->user();
+            abort_unless($user instanceof User, 403);
+            $canManageProducts = $user->hasPermission('products.manage');
+            $canViewUsers = $user->hasPermission(User::PERMISSION_USERS_VIEW);
+            $canManageOrders = $user->hasPermission('orders.manage');
 
             return view('admin.dashboard', [
-                'products' => $products,
-                'productCount' => Product::query()->where('is_active', true)->count(),
+                'products' => $canManageProducts
+                    ? Product::query()
+                        ->where('is_active', true)
+                        ->orderBy('sort_order')
+                        ->orderBy('id')
+                        ->limit(5)
+                        ->get()
+                    : collect(),
+                'productCount' => $canManageProducts
+                    ? Product::query()->where('is_active', true)->count()
+                    : 0,
+                'userCount' => $canViewUsers
+                    ? User::query()->where('role', User::ROLE_NORMAL)->count()
+                    : 0,
+                'orderCount' => $canManageOrders ? Order::query()->count() : 0,
+                'recentOrders' => $canManageOrders
+                    ? Order::query()->latest()->limit(5)->get()
+                    : collect(),
             ]);
         })->middleware('permission:'.User::PERMISSION_ADMIN_DASHBOARD)->name('dashboard');
 

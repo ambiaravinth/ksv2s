@@ -125,7 +125,7 @@ class User extends Authenticatable implements MustVerifyEmailContract
 
     public function hasPermission(string $permission): bool
     {
-        if (! $this->is_active) {
+        if (! $this->is_active || $this->role === self::ROLE_NORMAL) {
             return false;
         }
 

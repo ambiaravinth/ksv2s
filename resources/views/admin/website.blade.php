@@ -4,7 +4,9 @@
 @section('description', 'Update your storefront identity, homepage content, and imagery.')
 
 @section('page_actions')
-    <a class="admin-button admin-button-light" href="{{ route('home') }}"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> View website</a>
+    @if (in_array(auth()->user()->role, [\App\Models\User::ROLE_ADMIN, \App\Models\User::ROLE_SUPERADMIN], true))
+        <a class="admin-button admin-button-light" href="{{ route('home') }}"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> View website</a>
+    @endif
 @endsection
 
 @section('content')
@@ -13,7 +15,9 @@
             <span class="website-preview-kicker"><i class="bi bi-globe2" aria-hidden="true"></i> Public storefront</span>
             <h2>{{ $settings->store_name }}</h2>
             <p>{{ $settings->tagline }}</p>
-            <a class="admin-button admin-button-light" href="{{ route('home') }}">Open public website <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            @if (in_array(auth()->user()->role, [\App\Models\User::ROLE_ADMIN, \App\Models\User::ROLE_SUPERADMIN], true))
+                <a class="admin-button admin-button-light" href="{{ route('home') }}">Open public website <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            @endif
         </div>
         <div class="website-preview-mark" aria-hidden="true"><img src="{{ $settings->logoUrl() }}" alt=""></div>
     </section>

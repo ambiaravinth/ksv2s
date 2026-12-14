@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use App\Models\Product;
+use App\Models\User;
 use App\Services\CartService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -44,7 +44,7 @@ class AuthController extends Controller
 
         $user = Auth::user();
 
-        if ($user instanceof User && $user->hasPermission(User::PERMISSION_ADMIN_DASHBOARD)) {
+        if ($user instanceof User && $user->role !== User::ROLE_NORMAL) {
             return redirect()->route('admin.dashboard');
         }
 
