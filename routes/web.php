@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\StockController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\WebsiteController;
 use App\Http\Controllers\AuthController;
@@ -217,9 +218,21 @@ Route::prefix('admin')
         Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])
             ->middleware('permission:orders.manage')->name('orders.status');
 
-        Route::get('/stocks', function () {
-            return view('admin.stocks');
-        })->middleware('permission:stocks.manage')->name('stocks');
+        Route::get('/stocks', [StockController::class, 'index'])
+            ->middleware('permission:stocks.manage')
+            ->name('stocks');
+        Route::post('/stocks', [StockController::class, 'store'])
+            ->middleware('permission:stocks.manage')
+            ->name('stocks.store');
+        Route::patch('/stocks/quantity', [StockController::class, 'updateQuantity'])
+            ->middleware('permission:stocks.manage')
+            ->name('stocks.quantity');
+        Route::put('/stocks/{stockItem}', [StockController::class, 'update'])
+            ->middleware('permission:stocks.manage')
+            ->name('stocks.update');
+        Route::delete('/stocks/{stockItem}', [StockController::class, 'destroy'])
+            ->middleware('permission:stocks.manage')
+            ->name('stocks.destroy');
 
         Route::get('/website', [WebsiteController::class, 'index'])
             ->middleware('permission:website.manage')

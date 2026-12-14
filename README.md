@@ -7,6 +7,8 @@ Public registrations are assigned the `normal` role. The built-in `superadmin`, 
 
 Custom roles receive the admin dashboard as their workspace landing page; access to other admin sections still requires the corresponding permission. The built-in `normal` role remains public-only and cannot access admin permissions or purchase-management pages.
 
+Users with the `stocks.manage` permission can add, edit, and remove raw-material stock records in **Admin → Stocks**. The **Update stock** dialog lets them search all materials, review the current quantity, and save a new one. Reorder status is calculated from each material's on-hand quantity and reorder level; quantities are maintained manually and are not automatically deducted when orders are placed.
+
 Admins can edit and deactivate normal users and admins. Only superadmins can manage superadmin accounts or their permissions. User removal is reversible deactivation; built-in roles and permissions cannot be deleted, and the last superadmin's core access is protected.
 
 Run `php artisan migrate` before creating accounts so the role column is available. To establish the initial superadmin, register and verify that account, set `SUPERADMIN_EMAIL` in `.env` to its email, then run:
