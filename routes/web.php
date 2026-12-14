@@ -17,6 +17,7 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\SiteSetting;
 use App\Models\SocialLink;
+use App\Models\StockItem;
 use App\Models\User;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Http\Request;
@@ -125,6 +126,53 @@ Route::prefix('admin')
             $canManageProducts = $user->hasPermission('products.manage');
             $canViewUsers = $user->hasPermission(User::PERMISSION_USERS_VIEW);
             $canManageOrders = $user->hasPermission('orders.manage');
+            $canManageStocks = $user->hasPermission('stocks.manage');
+
+            $orderStatusLabels = [
+                Order::STATUS_PENDING_PAYMENT => 'Pending payment',
+            ] + Order::FULFILLMENT_STATUSES;
+            $orderStatusCounts = $canManageOrders
+                ? Order::query()
+                    ->selectRaw('status, COUNT(*) as aggregate')
+                    ->groupBy('status')
+                    ->pluck('aggregate', 'status')
+                : collect();
+            $orderCount = (int) $orderStatusCounts->sum();
+            $orderStatusOverview = collect($orderStatusLabels)
+                ->map(function (string $label, string $status) use ($orderStatusCounts, $orderCount): array {
+                    $count = (int) $orderStatusCounts->get($status, 0);
+
+                    return [
+                        'key' => $status,
+                        'label' => $label,
+                        'count' => $count,
+                        'percentage' => $orderCount > 0 ? round(($count / $orderCount) * 100, 1) : 0,
+                    ];
+                })
+                ->values();
+
+            $dashboardStockItems = $canManageStocks
+                ? StockItem::query()->orderBy('name')->get()
+                : collect();
+            $stockItemCount = $dashboardStockItems->count();
+            $lowStockCount = $dashboardStockItems
+                ->filter(fn (StockItem $stockItem): bool => (float) $stockItem->quantity < 20)
+                ->count();
+            $normalStockCount = $dashboardStockItems
+                ->filter(fn (StockItem $stockItem): bool => (float) $stockItem->quantity >= 20
+                    && (float) $stockItem->quantity <= 100)
+                ->count();
+            $goodStockCount = $dashboardStockItems
+                ->filter(fn (StockItem $stockItem): bool => (float) $stockItem->quantity > 100)
+                ->count();
+            $stockQuantityTotals = $dashboardStockItems
+                ->groupBy('unit')
+                ->map(fn ($items, string $unit): object => (object) [
+                    'unit' => $unit,
+                    'total_quantity' => $items->sum(fn (StockItem $stockItem): float => (float) $stockItem->quantity),
+                ])
+                ->sortBy('unit')
+                ->values();
 
             return view('admin.dashboard', [
                 'products' => $canManageProducts
@@ -141,10 +189,17 @@ Route::prefix('admin')
                 'userCount' => $canViewUsers
                     ? User::query()->where('role', User::ROLE_NORMAL)->count()
                     : 0,
-                'orderCount' => $canManageOrders ? Order::query()->count() : 0,
+                'orderCount' => $orderCount,
+                'orderStatusOverview' => $orderStatusOverview,
                 'recentOrders' => $canManageOrders
                     ? Order::query()->latest()->limit(5)->get()
                     : collect(),
+                'stockItemCount' => $stockItemCount,
+                'lowStockCount' => $lowStockCount,
+                'normalStockCount' => $normalStockCount,
+                'goodStockCount' => $goodStockCount,
+                'stockQuantityTotals' => $stockQuantityTotals,
+                'dashboardStockItems' => $dashboardStockItems,
             ]);
         })->middleware('permission:'.User::PERMISSION_ADMIN_DASHBOARD)->name('dashboard');
 

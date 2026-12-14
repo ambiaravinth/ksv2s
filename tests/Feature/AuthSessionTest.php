@@ -71,13 +71,16 @@ class AuthSessionTest extends TestCase
         $this->get(route('admin.dashboard'))
             ->assertOk()
             ->assertSee('Recent orders')
+            ->assertSee('Order status overview')
             ->assertSee('Orders')
+            ->assertDontSee('Stock overview')
             ->assertDontSee('Catalog products')
             ->assertDontSee('Product catalog')
             ->assertDontSee('User accounts')
             ->assertDontSee('Website settings')
             ->assertDontSee('View website')
-            ->assertDontSee('View public website');
+            ->assertDontSee('View public website')
+            ->assertDontSee('Restricted workspace.');
         $this->get(route('admin.orders'))->assertOk();
         $this->get(route('admin.products'))->assertForbidden();
         $this->get(route('cart.index'))->assertForbidden();

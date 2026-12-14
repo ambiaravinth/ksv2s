@@ -19,6 +19,131 @@
         <span class="admin-welcome-mark" aria-hidden="true"><i class="bi bi-shop-window"></i></span>
     </section>
 
+    @if (auth()->user()->hasPermission('orders.manage'))
+        <section class="admin-panel dashboard-order-overview">
+            <div class="admin-panel-heading">
+                <div><h2>Order status overview</h2><p>Fulfillment status across {{ $orderCount }} {{ $orderCount === 1 ? 'order' : 'orders' }}.</p></div>
+                <a class="admin-text-link" href="{{ route('admin.orders') }}">Manage orders <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="dashboard-order-status-grid">
+                @foreach ($orderStatusOverview as $status)
+                    <article class="dashboard-order-status dashboard-order-status--{{ $status['key'] }}">
+                        <div class="dashboard-order-status-heading">
+                            <span>{{ $status['label'] }}</span>
+                            <strong>{{ $status['count'] }}</strong>
+                        </div>
+                        <div class="dashboard-order-status-track" aria-hidden="true">
+                            <span style="width: {{ number_format($status['percentage'], 1, '.', '') }}%"></span>
+                        </div>
+                        <small>{{ number_format($status['percentage'], 1) }}% of orders</small>
+                    </article>
+                @endforeach
+            </div>
+
+            <div class="dashboard-recent-orders">
+                <div class="dashboard-stock-section-heading">
+                    <strong>Recent orders</strong>
+                    <a class="admin-text-link" href="{{ route('admin.orders') }}">View all <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="dashboard-product-list">
+                    @forelse ($recentOrders as $order)
+                        <div class="dashboard-product-item">
+                            <span class="dashboard-product-name">
+                                <strong>{{ $order->order_number }} · {{ $order->customer_name }}</strong>
+                                <small>Payment: {{ str($order->payment_status)->title() }} · Fulfillment: {{ str($order->status)->replace('_', ' ')->title() }}</small>
+                            </span>
+                            <strong class="dashboard-product-price">₹{{ number_format((float) $order->total, 2) }}</strong>
+                        </div>
+                    @empty
+                        <p class="admin-dashboard-empty">No customer orders yet.</p>
+                    @endforelse
+                </div>
+            </div>
+        </section>
+    @endif
+
+    @if (auth()->user()->hasPermission('stocks.manage'))
+        <section class="admin-panel dashboard-stock-overview">
+            <div class="admin-panel-heading">
+                <div><h2>Stock overview</h2><p>Material-by-material quantity readings and stock ranges.</p></div>
+                <a class="admin-text-link" href="{{ route('admin.stocks') }}">Manage stocks <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            <div class="dashboard-stock-metrics">
+                <article class="dashboard-stock-metric">
+                    <span class="dashboard-stock-metric-icon stock-metric-neutral"><i class="bi bi-boxes" aria-hidden="true"></i></span>
+                    <span><small>Materials tracked</small><strong>{{ $stockItemCount }}</strong></span>
+                </article>
+                <article class="dashboard-stock-metric dashboard-stock-metric-low">
+                    <span class="dashboard-stock-metric-icon stock-metric-low"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+                    <span><small>Low · below 20</small><strong>{{ $lowStockCount }}</strong></span>
+                </article>
+                <article class="dashboard-stock-metric dashboard-stock-metric-normal">
+                    <span class="dashboard-stock-metric-icon stock-metric-normal"><i class="bi bi-bar-chart" aria-hidden="true"></i></span>
+                    <span><small>Normal · 20 to 100</small><strong>{{ $normalStockCount }}</strong></span>
+                </article>
+                <article class="dashboard-stock-metric dashboard-stock-metric-good">
+                    <span class="dashboard-stock-metric-icon stock-metric-good"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+                    <span><small>Good · above 100</small><strong>{{ $goodStockCount }}</strong></span>
+                </article>
+            </div>
+
+            <div class="dashboard-material-chart">
+                <div class="dashboard-stock-section-heading">
+                    <strong>Quantity by material</strong>
+                    <small>Bar scale: 0 to 100 units; values are labeled exactly.</small>
+                </div>
+                <div class="dashboard-material-chart-legend" aria-label="Quantity ranges">
+                    <span class="dashboard-material-legend-low">Low: &lt;20</span>
+                    <span class="dashboard-material-legend-normal">Normal: 20 to 100</span>
+                    <span class="dashboard-material-legend-good">Good: &gt;100</span>
+                </div>
+                @forelse ($dashboardStockItems as $stockItem)
+                    @php
+                        $materialQuantity = (float) $stockItem->quantity;
+                        $materialRange = $materialQuantity < 20 ? 'low' : ($materialQuantity <= 100 ? 'normal' : 'good');
+                        $materialBarWidth = min(max($materialQuantity, 0), 100);
+                    @endphp
+                    <div class="dashboard-material-chart-row dashboard-material-chart-row--{{ $materialRange }}">
+                        <span class="dashboard-material-name">
+                            <strong>{{ $stockItem->name }}</strong>
+                            <small>{{ $stockItem->category }}</small>
+                        </span>
+                        <span class="dashboard-material-reading">
+                            <strong>{{ number_format($materialQuantity, 3) }}</strong>
+                            <small>{{ $stockItem->unit }}</small>
+                        </span>
+                        <span class="dashboard-material-bar-wrap">
+                            <span class="dashboard-material-bar" aria-hidden="true"><span style="width: {{ number_format($materialBarWidth, 1, '.', '') }}%"></span></span>
+                            <span class="dashboard-material-range">{{ str($materialRange)->title() }}</span>
+                        </span>
+                    </div>
+                @empty
+                    <p class="admin-dashboard-empty">Add stock materials to see the quantity chart here.</p>
+                @endforelse
+            </div>
+
+            <div class="dashboard-stock-quantity-section">
+                <div class="dashboard-stock-section-heading">
+                    <strong>Total quantity on hand</strong>
+                    <small>Totals are grouped by unit.</small>
+                </div>
+                @if ($stockQuantityTotals->isNotEmpty())
+                    <div class="dashboard-stock-unit-totals">
+                        @foreach ($stockQuantityTotals as $quantityTotal)
+                            <div class="dashboard-stock-unit-total">
+                                <span>{{ $quantityTotal->unit }}</span>
+                                <strong>{{ number_format((float) $quantityTotal->total_quantity, 3) }}</strong>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <p class="admin-dashboard-empty">No stock materials have been added yet.</p>
+                @endif
+            </div>
+        </section>
+    @endif
+
     <section class="admin-metrics" aria-label="Store overview">
         @if (auth()->user()->hasPermission('products.manage'))
             <article class="admin-metric-card">
@@ -69,28 +194,6 @@
                     </div>
                 @empty
                     <p class="admin-dashboard-empty">No active products. Add a product to publish it in the catalog.</p>
-                @endforelse
-            </div>
-        </section>
-    @endif
-
-    @if (auth()->user()->hasPermission('orders.manage'))
-        <section class="admin-panel catalog-overview">
-            <div class="admin-panel-heading">
-                <div><h2>Recent orders</h2><p>Payment and fulfillment status for the latest customer orders.</p></div>
-                <a class="admin-text-link" href="{{ route('admin.orders') }}">Manage orders <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </div>
-            <div class="dashboard-product-list">
-                @forelse ($recentOrders as $order)
-                    <div class="dashboard-product-item">
-                        <span class="dashboard-product-name">
-                            <strong>{{ $order->order_number }} · {{ $order->customer_name }}</strong>
-                            <small>Payment: {{ str($order->payment_status)->title() }} · Fulfillment: {{ str($order->status)->replace('_', ' ')->title() }}</small>
-                        </span>
-                        <strong class="dashboard-product-price">₹{{ number_format((float) $order->total, 2) }}</strong>
-                    </div>
-                @empty
-                    <p class="admin-dashboard-empty">No customer orders yet.</p>
                 @endforelse
             </div>
         </section>

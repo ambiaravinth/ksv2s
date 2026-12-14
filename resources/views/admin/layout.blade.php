@@ -107,11 +107,6 @@
             </header>
 
             <main class="admin-main">
-                <div class="admin-preview-notice" role="note">
-                    <i class="bi bi-info-circle" aria-hidden="true"></i>
-                    <span><strong>Restricted workspace.</strong> Sections are available according to your role permissions.</span>
-                </div>
-
                 <div class="admin-page-heading">
                     <div>
                         <p class="admin-eyebrow">Store workspace</p>
